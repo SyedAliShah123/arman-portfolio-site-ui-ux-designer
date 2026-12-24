@@ -174,26 +174,31 @@ ul,ol{list-style:none}
 .hero__stat-value strong{font-family:var(--font-body);font-weight:700;letter-spacing:-.05em}
 
 /* ---------- About ---------- */
-.about{position:relative;height:77.5rem}
+.about{position:relative;height:77.5rem;
+  background:
+    linear-gradient(rgba(234,238,233,.14),rgba(234,238,233,.14)) 74rem 8.9rem/46rem 1px no-repeat,
+    linear-gradient(rgba(234,238,233,.14),rgba(234,238,233,.14)) 0 23.6rem/43.3rem 1px no-repeat,
+    linear-gradient(rgba(234,238,233,.14),rgba(234,238,233,.14)) 74rem 52.8rem/46rem 1px no-repeat;
+}
 .about::before,.about::after{ /* faint vertical rules from the design */
   content:"";position:absolute;top:0;width:1px;background:rgba(234,238,233,.14);
 }
 .about::before{left:43.1rem;height:141rem}
 .about::after{left:74rem;height:86rem}
-.about__spider{position:absolute;left:47.8rem;top:-17rem;width:24.4rem;z-index:2;will-change:transform}
+.about__spider{position:absolute;left:47.8rem;top:-17rem;width:24.4rem;z-index:2;will-change:transform;mix-blend-mode:hard-light;filter:brightness(.72) contrast(1.08)}
 .about__web{position:absolute;left:-18.1rem;top:28.1rem;width:61.4rem;opacity:.55;pointer-events:none;transform:rotate(180deg)}
 .about__stat{position:absolute;left:74.4rem;top:-4.6rem;z-index:3}
-.about__stat-sparkle{position:absolute;left:-5.6rem;top:0;width:4.9rem}
-.about__stat-value{font-size:5.19rem;line-height:1;white-space:nowrap}
+.about__stat-sparkle{position:absolute;left:0;top:0;width:4.9rem}
+.about__stat-value{font-size:5.19rem;line-height:1;white-space:nowrap;margin-left:5.7rem}
 .about__stat-value strong{font-family:var(--font-body);font-weight:700;letter-spacing:-.05em}
-.about__stat-label{font-size:1.625rem;margin:.7rem 0 0 17.7rem;white-space:nowrap}
+.about__stat-label{font-size:1.625rem;margin:.7rem 0 0 23.4rem;white-space:nowrap}
 .about__title{
   position:absolute;left:8.56rem;top:1.3rem;z-index:2;
   font-size:14.94rem;line-height:.95;
 }
 .about__title span{
   display:block;color:var(--yellow);font-size:9.59rem;
-  margin:-1rem 0 0 23.5rem;
+  margin:1.6rem 0 0 23.5rem;
 }
 .about__portrait{
   position:absolute;left:45.44rem;top:26.9rem;width:26.25rem;height:33.75rem;
