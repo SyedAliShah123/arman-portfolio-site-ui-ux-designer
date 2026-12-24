@@ -15,8 +15,9 @@ if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').match
   });
 }
 
-// Hero hover: silver lines follow the cursor and fade out, like chrome
-// scratches catching light. Desktop pointer only, respects reduced-motion.
+// Hero hover: glass-break cracks follow the cursor, click shatters.
+// Jagged branching cracks with shard glints, fading slowly.
+// Desktop pointer only, respects reduced-motion.
 (() => {
   const hero = document.querySelector('.hero');
   const canvas = document.querySelector('.hero__silver-lines');
@@ -24,7 +25,7 @@ if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').match
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const ctx = canvas.getContext('2d');
-  let lines = [];
+  let cracks = [];
   let last = null;
   let running = false;
 
@@ -36,28 +37,53 @@ if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').match
   resize();
   window.addEventListener('resize', resize);
 
+  // One jagged crack from (x,y) heading at angle, with branches
+  const spawnCrack = (x, y, angle, length, life) => {
+    const points = [{ x, y }];
+    let cx = x, cy = y, a = angle;
+    const steps = 5 + Math.floor(Math.random() * 4);
+    for (let i = 0; i < steps; i++) {
+      a += (Math.random() - 0.5) * 0.9;
+      const seg = (length / steps) * (0.6 + Math.random() * 0.8);
+      cx += Math.cos(a) * seg;
+      cy += Math.sin(a) * seg;
+      points.push({ x: cx, y: cy });
+      // branch crack
+      if (Math.random() < 0.45 && length > 40) {
+        spawnCrack(cx, cy, a + (Math.random() < 0.5 ? 1 : -1) * (0.5 + Math.random() * 0.7), length * 0.45, life * 0.85);
+      }
+    }
+    cracks.push({ points, life, width: length > 90 ? 1.4 : 0.9 });
+    if (cracks.length > 260) cracks.splice(0, cracks.length - 260);
+  };
+
   const draw = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    lines = lines.filter((l) => l.life > 0);
-    for (const l of lines) {
-      l.life -= 0.008;
-      const a = Math.max(l.life, 0);
-      const grad = ctx.createLinearGradient(l.x1, l.y1, l.x2, l.y2);
-      grad.addColorStop(0, `rgba(234,238,233,0)`);
-      grad.addColorStop(0.5, `rgba(234,238,233,${0.95 * a})`);
-      grad.addColorStop(1, `rgba(160,170,180,0)`);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = l.width;
-      ctx.shadowColor = `rgba(234,238,233,${0.6 * a})`;
-      ctx.shadowBlur = 8;
-      ctx.beginPath();
-      ctx.moveTo(l.x1, l.y1);
-      ctx.lineTo(l.x2, l.y2);
-      ctx.stroke();
+    cracks = cracks.filter((c) => c.life > 0);
+    for (const c of cracks) {
+      c.life -= 0.004;
+      const a = Math.max(c.life, 0);
+      // dark edge under bright edge = cracked glass depth
+      for (const [style, offset] of [[`rgba(0,0,0,${0.55 * a})`, 1], [`rgba(240,246,248,${0.9 * a})`, 0]]) {
+        ctx.strokeStyle = style;
+        ctx.lineWidth = c.width;
+        ctx.shadowColor = `rgba(234,238,233,${0.45 * a})`;
+        ctx.shadowBlur = offset ? 0 : 5;
+        ctx.beginPath();
+        c.points.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(p.x + offset, p.y + offset);
+          else ctx.lineTo(p.x + offset, p.y + offset);
+        });
+        ctx.stroke();
+      }
     }
     ctx.shadowBlur = 0;
-    if (lines.length) requestAnimationFrame(draw);
+    if (cracks.length) requestAnimationFrame(draw);
     else running = false;
+  };
+
+  const start = () => {
+    if (!running) { running = true; requestAnimationFrame(draw); }
   };
 
   hero.addEventListener('pointermove', (e) => {
@@ -65,32 +91,31 @@ if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').match
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
     if (y > r.height) { last = null; return; }
-    if (last) {
-      const dx = x - last.x;
-      const dy = y - last.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 4) {
-        // main streak along movement + two offset silver companions
-        for (const off of [-14, 0, 14]) {
-          const nx = dist ? -dy / dist : 0;
-          const ny = dist ? dx / dist : 0;
-          lines.push({
-            x1: last.x + nx * off - dx * 1.6,
-            y1: last.y + ny * off - dy * 1.6,
-            x2: x + nx * off + dx * 1.6,
-            y2: y + ny * off + dy * 1.6,
-            width: off === 0 ? 2.2 : 1.1,
-            life: off === 0 ? 1 : 0.7,
-          });
-        }
-        if (lines.length > 220) lines.splice(0, lines.length - 220);
-        last = { x, y };
-        if (!running) { running = true; requestAnimationFrame(draw); }
-      }
-    } else {
+    if (last && Math.hypot(x - last.x, y - last.y) > 26) {
+      const angle = Math.atan2(y - last.y, x - last.x);
+      // cracks spread sideways from the cursor path, like glass stressing
+      spawnCrack(x, y, angle + (Math.random() - 0.5) * 1.6, 70 + Math.random() * 90, 1);
+      if (Math.random() < 0.6) spawnCrack(x, y, angle + Math.PI + (Math.random() - 0.5) * 1.6, 50 + Math.random() * 70, 0.9);
+      last = { x, y };
+      start();
+    } else if (!last) {
       last = { x, y };
     }
   });
+
+  // Click = shatter burst in all directions
+  hero.addEventListener('pointerdown', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    if (y > r.height) return;
+    const count = 9 + Math.floor(Math.random() * 4);
+    for (let i = 0; i < count; i++) {
+      spawnCrack(x, y, (i / count) * Math.PI * 2 + Math.random() * 0.5, 130 + Math.random() * 170, 1.15);
+    }
+    start();
+  });
+
   hero.addEventListener('pointerleave', () => { last = null; });
 })();
 
