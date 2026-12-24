@@ -87,7 +87,7 @@ ul,ol{list-style:none}
   display:flex;gap:2.9rem;margin-left:3.4rem;
   padding-left:3.4rem;border-left:1px solid var(--line);
   height:100%;align-items:center;
-  font-size:1.25rem;font-weight:500;
+  font-size:1.25rem;font-weight:400;
 }
 .primary-nav a:hover{color:var(--yellow)}
 .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:.5rem}
@@ -95,7 +95,7 @@ ul,ol{list-style:none}
 .header-cta{
   margin-left:auto;display:flex;align-items:center;gap:1.4rem;
   padding-left:2.25rem;border-left:1px solid var(--line);height:100%;
-  font-size:1.25rem;font-weight:500;white-space:nowrap;
+  font-size:1.625rem;font-weight:400;white-space:nowrap;
 }
 .arrow-btn img{width:4.375rem;height:4.375rem}
 
@@ -202,12 +202,12 @@ ul,ol{list-style:none}
 .about__portrait img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
 .about__body{
   position:absolute;left:78.1rem;top:27.2rem;width:30.9rem;z-index:2;
-  font-size:1.5rem;line-height:1.32;color:rgba(234,238,233,.92);
+  font-size:1.625rem;line-height:1.32;font-weight:400;color:rgba(234,238,233,.92);
   display:grid;gap:1.6rem;
 }
 .download-cv{
   position:absolute;left:45.44rem;top:76.9rem;z-index:2;
-  display:flex;align-items:center;gap:1.25rem;font-size:1.375rem;font-weight:500;
+  display:flex;align-items:center;gap:1.25rem;font-size:1.625rem;font-weight:400;
 }
 .download-cv img{width:4.375rem;height:4.375rem}
 .quick-facts{position:absolute;left:78.1rem;top:68.8rem;width:33.75rem;z-index:2}
@@ -279,7 +279,7 @@ ul,ol{list-style:none}
 }
 .work-card{display:flex;flex-direction:column;align-items:center;width:9rem;flex:none}
 .work-card__num{font-size:1rem;color:rgba(234,238,233,.8)}
-.work-card__name{font-size:1.375rem;font-weight:500;margin-top:.35rem;white-space:nowrap}
+.work-card__name{font-size:1.375rem;font-weight:400;margin-top:.35rem;white-space:nowrap}
 .work-card__dot{width:.625rem;height:.625rem;border-radius:50%;background:#d9d9d9;margin:2.6rem 0 1.4rem}
 .work-card__img{width:9rem;height:26.8rem;overflow:hidden}
 .work-card__img img{width:100%;height:100%;object-fit:cover}
