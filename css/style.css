@@ -70,15 +70,22 @@ ul,ol{list-style:none}
   background:linear-gradient(180deg,rgba(22,22,22,0),var(--black) 92%);
   pointer-events:none;
 }
+/* Figma 1:18 — group at x:-6 y:505, 71x163 visual, rotated 90deg;
+   yellow rect with TEXTURE effect (torn edges), snow-white 46px text */
 .pull-me{
-  position:absolute;left:0;top:31.6rem;z-index:3;
-  background:var(--yellow);color:var(--black);
-  width:4.4rem;height:10.2rem;border-radius:0 .4rem .4rem 0;
+  position:absolute;left:-.375rem;top:31.5625rem;z-index:3;
+  color:var(--snow);
+  width:4.4375rem;height:10.1875rem;
   display:flex;align-items:center;justify-content:center;
 }
+.pull-me::before{
+  content:"";position:absolute;inset:0;background:var(--yellow);
+  filter:url(#rough-edge);
+}
 .pull-me span{
-  font-family:var(--font-display);font-size:2.15rem;letter-spacing:.02em;text-transform:uppercase;
-  writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;
+  position:relative;
+  font-family:var(--font-display);font-size:2.875rem;line-height:.8;letter-spacing:-.02em;
+  transform:rotate(-90deg);white-space:nowrap;
 }
 .hero__title{
   position:absolute;top:20.2rem;left:50%;transform:translateX(-50%);z-index:2;
