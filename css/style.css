@@ -1,7 +1,7 @@
-/* Self-hosted fonts (OFL): Inter Tight = design body font;
-   Pirata One = closest Google blackletter to Graen Metal display font. */
+/* Self-hosted fonts: Inter Tight = design body font;
+   Graen Metal = design display font (woff2 primary, otf fallback). */
 @font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 700;font-display:swap;src:url('../assets/fonts/InterTight.woff2') format('woff2')}
-@font-face{font-family:'Pirata One';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/PirataOne-400.woff2') format('woff2')}
+@font-face{font-family:'Graen Metal';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/GraenMetal.woff2') format('woff2'),url('../assets/fonts/GraenMetal.otf') format('opentype')}
 /* Arman Portfolio — static build from Figma (1920px design canvas).
    Layout scales proportionally below 1920 via the root font-size;
    1rem = 16 design px at full width. Sections carry data-section /
@@ -14,7 +14,7 @@
   --cream:#fff8e0;
   --pink:#ffa4a6;
   --line:rgba(234,238,233,.18);
-  --font-display:"Pirata One","Graen Metal",serif;
+  --font-display:"Graen Metal",serif;
   --font-body:"Inter Tight",Inter,system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
