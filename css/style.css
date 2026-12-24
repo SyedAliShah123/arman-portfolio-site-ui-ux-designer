@@ -65,6 +65,10 @@ ul,ol{list-style:none}
   position:absolute;top:0;left:0;width:100%;height:75.7rem; /* 1211 */
   object-fit:cover;object-position:center top;background:#000;
 }
+.hero__top-video{ /* second video fill in Figma (dark light-streak, FILL) over the liquid chrome video; poster frame until that video file is supplied */
+  position:absolute;top:0;left:0;width:100%;height:75.7rem;
+  object-fit:fill;pointer-events:none;
+}
 .hero__shade{ /* black 40% overlay over the video, as in Figma */
   position:absolute;top:0;left:0;width:100%;height:75.7rem;
   background:rgba(0,0,0,.4);pointer-events:none;
@@ -72,7 +76,7 @@ ul,ol{list-style:none}
 .hero__chrome{ /* chrome artwork, color-dodge at 40%, as in Figma */
   position:absolute;top:0;left:0;width:100%;height:75.7rem;
   object-fit:cover;object-position:center top;
-  mix-blend-mode:color-dodge;opacity:.4;pointer-events:none;
+  mix-blend-mode:screen;opacity:.85;pointer-events:none; /* Figma COLOR_DODGE 40%; export already bakes 40%, screen matches Figma render over black */
 }
 .hero::after{ /* fade chrome into black at the bottom of the hero image */
   content:"";position:absolute;top:52rem;left:0;right:0;height:24rem;
@@ -82,7 +86,7 @@ ul,ol{list-style:none}
 /* Figma 1:18 — group at x:-6 y:505, 71x163 visual, rotated 90deg;
    yellow rect with TEXTURE effect (torn edges), snow-white 46px text */
 .pull-me{
-  position:absolute;left:-.375rem;top:31.5625rem;z-index:3;
+  position:absolute;left:-.375rem;top:21.375rem;z-index:3; /* Figma absolute bounds x-6 y342, 71x163 */
   color:var(--snow);
   width:4.4375rem;height:10.1875rem;
   display:flex;align-items:center;justify-content:center;
@@ -426,7 +430,7 @@ ul,ol{list-style:none}
   .header-cta{display:none}
 
   .hero{height:auto;padding:4rem 1.25rem 3rem}
-  .hero__bg{height:34rem}
+  .hero__bg,.hero__top-video,.hero__shade,.hero__chrome{height:34rem}
   .hero::after{top:16rem;height:18rem}
   .pull-me{display:none}
   .hero__title{position:relative;top:auto;left:auto;transform:none;width:auto;font-size:3.6rem;margin:2rem auto 0}
