@@ -1,6 +1,20 @@
 // Arman Portfolio — minimal JS for the static build.
 // Animations come later, section by section (data-section / data-animate hooks).
 
+// Hero background videos: force muted autoplay (some browsers ignore the
+// muted attribute alone), retry on first interaction if blocked.
+document.querySelectorAll('.hero video').forEach((video) => {
+  video.muted = true;
+  video.defaultMuted = true;
+  const play = () => video.play().catch(() => {});
+  if (video.readyState >= 2) play();
+  video.addEventListener('canplay', play, { once: true });
+  document.addEventListener('pointerdown', play, { once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && video.paused) play();
+  });
+});
+
 // Mobile nav toggle
 const navToggle = document.querySelector('.nav-toggle');
 const primaryNav = document.querySelector('.primary-nav');
