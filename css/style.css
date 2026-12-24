@@ -63,7 +63,16 @@ ul,ol{list-style:none}
 .hero{position:relative;height:110rem;overflow:hidden} /* ~1760 incl. paint/stat */
 .hero__bg{
   position:absolute;top:0;left:0;width:100%;height:75.7rem; /* 1211 */
-  object-fit:cover;object-position:center top;filter:brightness(.62) contrast(1.05);
+  object-fit:cover;object-position:center top;background:#000;
+}
+.hero__shade{ /* black 40% overlay over the video, as in Figma */
+  position:absolute;top:0;left:0;width:100%;height:75.7rem;
+  background:rgba(0,0,0,.4);pointer-events:none;
+}
+.hero__chrome{ /* chrome artwork, color-dodge at 40%, as in Figma */
+  position:absolute;top:0;left:0;width:100%;height:75.7rem;
+  object-fit:cover;object-position:center top;
+  mix-blend-mode:color-dodge;opacity:.4;pointer-events:none;
 }
 .hero::after{ /* fade chrome into black at the bottom of the hero image */
   content:"";position:absolute;top:52rem;left:0;right:0;height:24rem;
