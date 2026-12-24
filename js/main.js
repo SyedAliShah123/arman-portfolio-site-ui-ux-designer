@@ -40,11 +40,11 @@ if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').match
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     lines = lines.filter((l) => l.life > 0);
     for (const l of lines) {
-      l.life -= 0.016;
+      l.life -= 0.008;
       const a = Math.max(l.life, 0);
       const grad = ctx.createLinearGradient(l.x1, l.y1, l.x2, l.y2);
       grad.addColorStop(0, `rgba(234,238,233,0)`);
-      grad.addColorStop(0.5, `rgba(234,238,233,${0.75 * a})`);
+      grad.addColorStop(0.5, `rgba(234,238,233,${0.95 * a})`);
       grad.addColorStop(1, `rgba(160,170,180,0)`);
       ctx.strokeStyle = grad;
       ctx.lineWidth = l.width;
@@ -79,7 +79,7 @@ if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').match
             y1: last.y + ny * off - dy * 1.6,
             x2: x + nx * off + dx * 1.6,
             y2: y + ny * off + dy * 1.6,
-            width: off === 0 ? 1.6 : 0.8,
+            width: off === 0 ? 2.2 : 1.1,
             life: off === 0 ? 1 : 0.7,
           });
         }
