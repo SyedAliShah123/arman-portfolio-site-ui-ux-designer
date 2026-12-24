@@ -88,6 +88,10 @@ ul,ol{list-style:none}
   position:absolute;top:0;left:0;width:100%;height:75.7rem;
   background:rgba(0,0,0,.4);pointer-events:none;
 }
+.hero__silver-lines{ /* hover silver streaks canvas */
+  position:absolute;top:0;left:0;width:100%;height:75.7rem;
+  pointer-events:none;z-index:1;
+}
 .hero__chrome{ /* chrome artwork, color-dodge at 40%, as in Figma */
   position:absolute;top:0;left:0;width:100%;height:75.7rem;
   object-fit:cover;object-position:center top;
