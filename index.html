@@ -44,7 +44,14 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" data-section="hero" aria-labelledby="hero-title">
-  <img class="hero__bg" src="assets/hero-chrome.webp" alt="" aria-hidden="true">
+  <!-- Figma hero background layers: video fills + black 40% overlay (1:16),
+       chrome image color-dodge 40% on top (1:17) -->
+  <video class="hero__bg" autoplay muted loop playsinline preload="auto"
+         poster="assets/hero-video-poster.webp" aria-hidden="true">
+    <source src="assets/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <img class="hero__chrome" src="assets/hero-chrome-overlay.webp" alt="" aria-hidden="true">
   <div class="pull-me" aria-hidden="true"><span>Pull me</span></div>
   <h1 class="hero__title display" id="hero-title">Designing digital products that make sense.</h1>
 
