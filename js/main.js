@@ -1,20 +1,6 @@
 // Arman Portfolio — minimal JS for the static build.
 // Animations come later, section by section (data-section / data-animate hooks).
 
-// Smooth scroll (Lenis), respecting reduced-motion
-if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-  const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
-  requestAnimationFrame(raf);
-  // Anchor links glide through Lenis instead of jumping
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) { e.preventDefault(); lenis.scrollTo(target); }
-    });
-  });
-}
-
 // Hero hover: glass-break cracks follow the cursor, click shatters.
 // Jagged branching cracks with shard glints, fading slowly.
 // Desktop pointer only, respects reduced-motion.
@@ -166,3 +152,40 @@ if (form) {
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
+
+// About spider: follows the cursor inside the About section with lag,
+// tilting toward its movement, then drifts back home when cursor leaves.
+(() => {
+  const about = document.querySelector('.about');
+  const spider = document.querySelector('.about__spider');
+  if (!about || !spider) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let tx = 0, ty = 0, x = 0, y = 0, rot = 0, raf = null;
+
+  const tick = () => {
+    const px = x, py = y;
+    x += (tx - x) * 0.045;
+    y += (ty - y) * 0.045;
+    const vx = x - px;
+    rot += ((Math.max(-18, Math.min(18, vx * 2.2))) - rot) * 0.08;
+    spider.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+    if (Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1 || Math.abs(rot) > 0.05) {
+      raf = requestAnimationFrame(tick);
+    } else {
+      raf = null;
+    }
+  };
+  const start = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+  about.addEventListener('pointermove', (e) => {
+    const s = spider.getBoundingClientRect();
+    const cx = s.left + s.width / 2 - x;
+    const cy = s.top + s.height / 2 - y;
+    // follow at a distance, capped so it stays in its area
+    tx = Math.max(-260, Math.min(420, (e.clientX - cx) * 0.55));
+    ty = Math.max(-60, Math.min(520, (e.clientY - cy) * 0.55));
+    start();
+  });
+  about.addEventListener('pointerleave', () => { tx = 0; ty = 0; start(); });
+})();
