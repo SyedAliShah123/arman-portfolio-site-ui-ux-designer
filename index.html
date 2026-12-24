@@ -1,20 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Arman Portfolio</title>
-<style>
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #000; color: #fff; font-family: Arial, Helvetica, sans-serif; text-align: center; }
-h1 { margin: 0 0 16px; font-size: clamp(2.5rem, 8vw, 5rem); }
-h1 span { color: #ffd60a; }
-p { margin: 0; color: #d6d6d6; font-size: 1.125rem; }
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arman — UI/UX Designer &amp; Product Researcher</title>
+<meta name="description" content="Arman is a UI/UX Designer and Product Researcher designing digital products that make sense.">
+<link rel="icon" href="assets/logo-a.png" type="image/png">
+<!-- Fonts are self-hosted in assets/fonts (see css/style.css) -->
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main>
-<h1>Arman <span>Portfolio</span></h1>
-<p>Building section by section from Figma. Check back soon.</p>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" data-section="header">
+  <a class="logo" href="#top" aria-label="Arman — home">
+    <img src="assets/logo-a.png" alt="" width="77" height="77">
+  </a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-cta">
+    <span class="available">Available for works</span>
+    <a class="arrow-btn arrow-btn--square" href="#contact" aria-label="Available for works — go to contact">
+      <img src="assets/arrow-btn-square.svg" alt="" width="70" height="70">
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-section="hero" aria-labelledby="hero-title">
+  <img class="hero__bg" src="assets/hero-chrome.webp" alt="" aria-hidden="true">
+  <div class="pull-me" aria-hidden="true"><span>Pull me</span></div>
+  <h1 class="hero__title display" id="hero-title">Designing digital products that make sense.</h1>
+
+  <div class="hero__pink" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <img class="paint" src="assets/paint-yellow.webp" alt="" aria-hidden="true">
+  <img class="hero__sparkle" src="assets/sparkle-white.png" alt="" aria-hidden="true">
+  <img class="hero__sparkle-big" src="assets/sparkle-white.png" alt="" aria-hidden="true">
+
+  <p class="hero__intro">From early research to final interface, I design thoughtful digital experiences grounded in real user behaviour and built around what matters.</p>
+
+  <div class="hero__stat" data-animate="stat-years">
+    <p class="hero__stat-label">Designing digital products</p>
+    <p class="hero__stat-value display">[ <strong>1.5+</strong> Years ]</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about" data-section="about" aria-labelledby="about-title">
+  <img class="about__spider" src="assets/spider.webp" alt="" aria-hidden="true">
+  <img class="about__web" src="assets/spiderweb.webp" alt="" aria-hidden="true">
+
+  <div class="about__stat" data-animate="stat-projects">
+    <img class="about__stat-sparkle" src="assets/sparkle-white.png" alt="" aria-hidden="true">
+    <p class="about__stat-value display">[ <strong>30+</strong> Projects ]</p>
+    <p class="about__stat-label">Across web &amp; product design</p>
+  </div>
+
+  <h2 class="about__title display" id="about-title">About <span>Me</span></h2>
+
+  <figure class="about__portrait">
+    <img src="assets/about-portrait.webp" alt="Portrait of Arman against a yellow background">
+  </figure>
+
+  <div class="about__body">
+    <p>I&rsquo;m Arman, a UI/UX Designer and Product Researcher focused on creating digital products that are clear, useful, and grounded in real user needs.</p>
+    <p>My process blends research, product thinking, and interface design to understand the problem before shaping the solution. I work across user journeys, information architecture, wireframes, prototypes, and polished interfaces, always balancing user experience with business goals.</p>
+    <p>I&rsquo;m especially interested in turning complex workflows into simple, intuitive experiences that feel thoughtful from the first interaction to the final detail.</p>
+  </div>
+
+  <a class="download-cv" href="#" aria-label="Download CV (file to be added)">
+    <span>Download CV</span>
+    <img src="assets/arrow-btn-round.svg" alt="" width="70" height="70">
+  </a>
+
+  <dl class="quick-facts">
+    <div><dt>Role</dt><dd>UI/UX Designer &amp; Researcher</dd></div>
+    <div><dt>Experience</dt><dd>1.5+ years</dd></div>
+    <div><dt>Projects</dt><dd>30+ across web &amp; product</dd></div>
+    <div><dt>Status</dt><dd><span class="dot" aria-hidden="true"></span>Available for works</dd></div>
+  </dl>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" data-section="process" aria-labelledby="process-title">
+  <img class="process__web" src="assets/spiderweb.webp" alt="" aria-hidden="true">
+  <img class="process__chrome" src="assets/chrome-tribal.webp" alt="" aria-hidden="true">
+
+  <div class="process__head">
+    <h2 class="process__title display" id="process-title">My <span>Process</span></h2>
+    <p class="process__sub">From a messy problem to a clear product, in four simple steps.</p>
+  </div>
+
+  <ol class="process__cards">
+    <li class="process-card" data-animate="process-card">
+      <div class="process-card__top"><span class="process-card__num">01</span><img src="assets/sparkle-small.svg" alt="" aria-hidden="true"></div>
+      <h3 class="display">Discover</h3>
+      <p>Interviews, analytics and competitor research to understand the real problem and the people behind it.</p>
+    </li>
+    <li class="process-card" data-animate="process-card">
+      <div class="process-card__top"><span class="process-card__num">02</span><img src="assets/sparkle-small.svg" alt="" aria-hidden="true"></div>
+      <h3 class="display">Define</h3>
+      <p>User journeys, flows and information architecture that turn research findings into a clear direction.</p>
+    </li>
+    <li class="process-card" data-animate="process-card">
+      <div class="process-card__top"><span class="process-card__num">03</span><img src="assets/sparkle-small.svg" alt="" aria-hidden="true"></div>
+      <h3 class="display">Design</h3>
+      <p>Wireframes, prototypes and polished UI, tested with users and refined at every step.</p>
+    </li>
+    <li class="process-card" data-animate="process-card">
+      <div class="process-card__top"><span class="process-card__num">04</span><img src="assets/sparkle-small.svg" alt="" aria-hidden="true"></div>
+      <h3 class="display">Deliver</h3>
+      <p>Clean handoff, design specs and support while the product is built, launched and improved.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" data-section="marquee" aria-hidden="true">
+  <div class="marquee__strip marquee__strip--back"><div class="marquee__track" data-animate="marquee-back"><span class="marquee__item">UI/UX Design</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Product Research</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">User Journeys</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Wireframes</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Prototyping</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Design Systems</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">UI/UX Design</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Product Research</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">User Journeys</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Wireframes</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Prototyping</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Design Systems</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""></div></div>
+  <div class="marquee__strip marquee__strip--front"><div class="marquee__track" data-animate="marquee-front"><span class="marquee__item">UI/UX Design</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Product Research</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">User Journeys</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Wireframes</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Prototyping</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Design Systems</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">UI/UX Design</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Product Research</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">User Journeys</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Wireframes</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Prototyping</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""><span class="marquee__item">Design Systems</span><img class="marquee__sparkle" src="assets/sparkle-marquee.svg" alt=""></div></div>
+</div>
+
+<!-- ============ SELECTED WORKS ============ -->
+<section class="works" id="work" data-section="works" aria-labelledby="works-title">
+  <h2 class="works__title display" id="works-title">Selected</h2>
+  <div class="works__head-row">
+    <p class="works__sub">A few projects where research, structure and interface design came together to solve real product problems.</p>
+    <p class="works__works display" aria-hidden="true">Works</p>
+  </div>
+
+  <!-- Design shows 11 repeated "01 / Cool Towel" placeholders in a curved strip;
+       kept faithful until real projects replace them. -->
+  <ul class="works__strip" data-animate="works-strip">
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card work-card--center"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+<li class="work-card"><span class="work-card__num">01</span><span class="work-card__name">Cool Towel</span><span class="work-card__dot" aria-hidden="true"></span><span class="work-card__img"><img src="assets/cool-towel.webp" alt="Cool Towel project preview"></span></li>
+</ul>
+  <span class="works__dot" aria-hidden="true"></span>
+</section>
+
+<!-- ============ WHAT I DO ============ -->
+<section class="expertise" id="expertise" data-section="expertise" aria-labelledby="expertise-title">
+  <img class="expertise__shape" src="assets/whatido-shape.svg" alt="" aria-hidden="true">
+  <div class="expertise__inner">
+    <h2 class="expertise__title display" id="expertise-title">What I Do</h2>
+    <p class="expertise__intro">Research-led design across the full product journey, from the first user interview to the final pixel.</p>
+
+    <div class="services" data-animate="services-path">
+      <img class="services__path" src="assets/services-path.svg" alt="" aria-hidden="true">
+      <span class="services__end services__end--start" aria-hidden="true"></span>
+      <span class="services__end services__end--finish" aria-hidden="true"></span>
+
+      <article class="service service--research">
+        <h3 class="display">Product<br>Research</h3>
+        <span class="service__badge"><img src="assets/icon-research.svg" alt="" aria-hidden="true"></span>
+        <p class="service__pill">Interviews, surveys and usability tests that show what people actually need.</p>
+        <img class="service__pin" src="assets/pushpin.webp" alt="" aria-hidden="true">
+      </article>
+
+      <article class="service service--journey">
+        <h3 class="display">User<br>Journeys</h3>
+        <span class="service__badge"><img src="assets/icon-journey.svg" alt="" aria-hidden="true"></span>
+        <p class="service__pill">Flows and information architecture that line up user goals with business goals.</p>
+        <img class="service__pin" src="assets/pushpin.webp" alt="" aria-hidden="true">
+      </article>
+
+      <article class="service service--interface">
+        <h3 class="display">UI/UX<br>Design</h3>
+        <span class="service__badge"><img src="assets/icon-interface.svg" alt="" aria-hidden="true"></span>
+        <p class="service__pill">Wireframes, prototypes and polished UI for web and mobile products.</p>
+        <img class="service__pin" src="assets/pushpin.webp" alt="" aria-hidden="true">
+      </article>
+
+      <article class="service service--systems">
+        <h3 class="display">Design<br>Systems</h3>
+        <span class="service__badge"><img src="assets/icon-systems.svg" alt="" aria-hidden="true"></span>
+        <p class="service__pill">Reusable components and tokens that keep every screen consistent as the product grows.</p>
+        <img class="service__pin" src="assets/pushpin.webp" alt="" aria-hidden="true">
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="quote" data-section="quote" aria-label="Design philosophy">
+  <img class="quote__chrome" src="assets/chrome-web.webp" alt="" aria-hidden="true">
+  <img class="quote__sparkle" src="assets/sparkle-white.png" alt="" aria-hidden="true">
+  <blockquote>
+    <p class="display">Good design is not what you see. It is what <em>makes sense</em> the moment you use it.</p>
+    <footer><span class="quote__line" aria-hidden="true"></span>Arman, UI/UX Designer &amp; Product Researcher</footer>
+  </blockquote>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact" data-section="contact" aria-labelledby="contact-title">
+  <h2 class="contact__title display" id="contact-title"><span class="contact__get">Get In</span><span class="contact__touch" aria-hidden="true">Touch</span></h2>
+
+  <form class="contact-form" data-animate="contact-form" novalidate>
+    <p class="contact-form__head">Tell me a little about the product. I reply within one working day.</p>
+
+    <div class="contact-form__row">
+      <div class="field">
+        <label for="field-name">Name*</label>
+        <input id="field-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="field-email">Best email to reach you*</label>
+        <input id="field-email" name="email" type="email" placeholder="jane@company.com" autocomplete="email" required>
+      </div>
+    </div>
+
+    <fieldset class="field field--chips">
+      <legend>What do you need?</legend>
+      <div class="chips" data-chip-group="need">
+        <button type="button" class="chip" aria-pressed="false">UX Research</button>
+        <button type="button" class="chip is-selected" aria-pressed="true">UI Design</button>
+        <button type="button" class="chip" aria-pressed="false">Product Strategy</button>
+        <button type="button" class="chip" aria-pressed="false">Design System</button>
+        <button type="button" class="chip" aria-pressed="false">Prototype</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="field field--chips">
+      <legend>Budget</legend>
+      <div class="chips" data-chip-group="budget">
+        <button type="button" class="chip" aria-pressed="false">Under $2k</button>
+        <button type="button" class="chip is-selected" aria-pressed="true">$2k - $5k</button>
+        <button type="button" class="chip" aria-pressed="false">$5k - $10k</button>
+        <button type="button" class="chip" aria-pressed="false">$10k+</button>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="field-project">Tell me about the project</label>
+      <textarea id="field-project" name="project" rows="3" placeholder="What are you building, who is it for, and what is not working yet?"></textarea>
+    </div>
+
+    <button class="contact-form__submit" type="submit">
+      <span>Let&rsquo;s figure it out</span>
+      <img src="assets/arrow-ne-yellow.svg" alt="" aria-hidden="true" width="22" height="22">
+    </button>
+    <p class="contact-form__note" role="status" hidden></p>
+  </form>
+</section>
+
 </main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" data-section="footer">
+  <div class="footer__cols">
+    <p>Have a product idea? Let&rsquo;s turn the brief into something people enjoy using.</p>
+    <p>Just drop<br>me a line</p>
+    <p>Based in Karachi<br>Working worldwide</p>
+  </div>
+
+  <div class="footer__stickers" data-animate="footer-stickers">
+    <div class="badge badge--sayhi" aria-hidden="true">
+      <img class="badge__shape" src="assets/badge-star.svg" alt="">
+      <span class="badge__circle"><img src="assets/badge-icon-1.svg" alt=""></span>
+      <span class="badge__label">Say Hi</span>
+    </div>
+    <div class="badge badge--goodvibes" aria-hidden="true">
+      <img class="badge__shape" src="assets/badge-polygon.svg" alt="">
+      <span class="badge__circle"><img src="assets/badge-icon-2.svg" alt=""></span>
+      <span class="badge__label">Good Vibes</span>
+    </div>
+    <div class="badge badge--care" aria-hidden="true">
+      <img class="badge__shape" src="assets/badge-polygon.svg" alt="">
+      <span class="badge__circle"><img src="assets/badge-icon-3.svg" alt=""></span>
+      <span class="badge__label">Made With Care</span>
+    </div>
+
+    <!-- Social URLs are placeholders (#) until Arman provides the real profiles. -->
+    <a class="sticker sticker--behance" href="#" aria-label="Behance (link to be added)">Behance <img src="assets/arrow-ne.svg" alt="" aria-hidden="true"></a>
+    <a class="sticker sticker--instagram" href="#" aria-label="Instagram (link to be added)">Instagram <img src="assets/arrow-ne.svg" alt="" aria-hidden="true"></a>
+    <a class="sticker sticker--dribbble" href="#" aria-label="Dribbble (link to be added)">Dribbble <img src="assets/arrow-ne.svg" alt="" aria-hidden="true"></a>
+    <a class="sticker sticker--linkedin" href="#" aria-label="LinkedIn (link to be added)">LinkedIn <img src="assets/arrow-ne.svg" alt="" aria-hidden="true"></a>
+    <a class="sticker sticker--x" href="#" aria-label="X / Twitter (link to be added)">X / Twitter <img src="assets/arrow-ne.svg" alt="" aria-hidden="true"></a>
+  </div>
+
+  <a class="footer__email" href="mailto:hello@armandesigns.com">hello@armandesigns.com</a>
+
+  <div class="footer__bottom">
+    <p>&copy; <span data-year>2026</span> Arman. All rights reserved.</p>
+    <nav aria-label="Footer">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="back-to-top" href="#top">Back to top
+      <span class="back-to-top__box"><img src="assets/arrow-up.svg" alt="" aria-hidden="true" width="20" height="20"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>
