@@ -1,6 +1,20 @@
 // Arman Portfolio — minimal JS for the static build.
 // Animations come later, section by section (data-section / data-animate hooks).
 
+// Smooth scroll (Lenis), respecting reduced-motion
+if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+  const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  // Anchor links glide through Lenis instead of jumping
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) { e.preventDefault(); lenis.scrollTo(target); }
+    });
+  });
+}
+
 // Hero background videos: force muted autoplay (some browsers ignore the
 // muted attribute alone), retry on first interaction if blocked.
 document.querySelectorAll('.hero video').forEach((video) => {
