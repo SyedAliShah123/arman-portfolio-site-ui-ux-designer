@@ -439,3 +439,37 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   t.textContent = '';
   t.appendChild(track);
 })();
+
+/* Footer stickers/badges: free physics, pushed by cursor/touch like objects in a box */
+(() => {
+  const box = document.querySelector('.footer__stickers');
+  if (!box) return;
+  const items = [...box.querySelectorAll('.badge,.sticker')].map((el) => ({ el, x: 0, y: 0, vx: 0, vy: 0, rot: 0, vr: 0 }));
+  let px = -9999, py = -9999, running = false;
+  const tick = () => {
+    let active = false;
+    const br = box.getBoundingClientRect();
+    items.forEach((it) => {
+      const r = it.el.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = cx - px, dy = cy - py;
+      const d = Math.hypot(dx, dy);
+      if (d < 190 && d > 0.1) {
+        const f = (190 - d) / 190 * 2.6;
+        it.vx += dx / d * f; it.vy += dy / d * f; it.vr += (Math.random() - 0.5) * f * 1.6;
+      }
+      it.vx += -it.x * 0.012; it.vy += -it.y * 0.012; it.vr += -it.rot * 0.02;
+      it.vx *= 0.9; it.vy *= 0.9; it.vr *= 0.9;
+      it.x += it.vx; it.y += it.vy; it.rot += it.vr;
+      it.x = Math.max(-130, Math.min(130, it.x));
+      it.y = Math.max(-70, Math.min(70, it.y));
+      it.el.style.transform = `translate(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px) rotate(${it.rot.toFixed(1)}deg)`;
+      if (Math.abs(it.vx) + Math.abs(it.vy) + Math.abs(it.x) + Math.abs(it.y) > 0.4) active = true;
+    });
+    if (active || px > -9000) requestAnimationFrame(tick);
+    else running = false;
+  };
+  const start = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+  box.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; start(); });
+  box.addEventListener('pointerleave', () => { px = -9999; py = -9999; start(); });
+})();
