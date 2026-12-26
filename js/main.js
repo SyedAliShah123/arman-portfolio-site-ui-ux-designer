@@ -194,7 +194,14 @@ document.querySelectorAll('[data-year]').forEach((el) => {
     const walking = speed > 0.00012;
     const bob = walking ? Math.abs(Math.sin(stepPhase)) * -7 : 0;
     const sway = walking ? Math.sin(stepPhase) * 4.5 : 0;
-    const legWiggle = walking ? 1 + Math.sin(stepPhase * 2) * 0.018 : 1;
+    const legWiggle = 1;
+    // Tetrapod gait: alternate leg groups swing while walking
+    spider.querySelectorAll('.spider-leg').forEach((leg) => {
+      const phase = parseFloat(leg.dataset.phase || 0);
+      const swing = walking ? Math.sin(stepPhase + phase) * 8 : 0;
+      const lift = walking ? Math.max(0, Math.sin(stepPhase + phase + 1.2)) * 0.03 : 0;
+      leg.style.transform = `rotate(${swing}deg) scale(${1 + lift})`;
+    });
     // Face travel direction (spider art faces down), settle upright on web
     const face = current > 0.97 ? 0 : Math.max(-38, Math.min(38, (heading - 90) * 0.55));
     spider.style.transform =
