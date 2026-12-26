@@ -714,3 +714,7 @@ html,body{overflow-x:clip;max-width:100%}
   background:linear-gradient(100deg,transparent 0%,rgba(255,250,220,.06) 25%,rgba(255,252,235,.38) 50%,rgba(255,250,220,.06) 75%,transparent 100%);
   box-shadow:none;mix-blend-mode:screen;
 }
+
+/* Wave moves the cards themselves, no overlay layer */
+.works__curtain{display:none!important}
+.work-card{will-change:transform}
