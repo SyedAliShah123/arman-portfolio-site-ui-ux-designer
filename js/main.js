@@ -243,3 +243,58 @@ document.querySelectorAll('.process-card').forEach((card) => {
     card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
   });
 });
+
+// Selected Works: left-to-right draggable curtain reveal per card
+document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').forEach((box) => {
+  const img = box.querySelector('img');
+  if (!img) return;
+  const base = document.createElement('div');
+  base.className = 'work-card__base';
+  base.innerHTML = '<strong>Cool Towel</strong><span>Product design case study. Drag to reveal project details.</span><span>UI/UX - Research - Prototype</span>';
+  const curtain = document.createElement('div');
+  curtain.className = 'work-card__curtain';
+  box.insertBefore(base, img);
+  curtain.appendChild(img);
+  box.appendChild(curtain);
+  const handle = document.createElement('div');
+  handle.className = 'work-card__handle';
+  handle.setAttribute('role', 'slider');
+  handle.setAttribute('aria-label', 'Drag to reveal project details');
+  box.appendChild(handle);
+
+  let dragging = false;
+  const setPos = (clientX) => {
+    const r = box.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(100, (clientX - r.left) / r.width * 100));
+    box.style.setProperty('--pos', pct + '%');
+  };
+  handle.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    handle.setPointerCapture(e.pointerId);
+    setPos(e.clientX);
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', (e) => { if (dragging) setPos(e.clientX); });
+  const stop = () => { dragging = false; };
+  handle.addEventListener('pointerup', stop);
+  handle.addEventListener('pointercancel', stop);
+});
+
+// Remaining sections: scroll reveal for titles, services, quote, contact, footer
+(() => {
+  const targets = document.querySelectorAll(
+    '.expertise__title,.expertise__intro,.service,.quote blockquote,.contact__title,.contact-form,.site-footer'
+  );
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  targets.forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.18 });
+  targets.forEach((el) => io.observe(el));
+})();
