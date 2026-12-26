@@ -651,3 +651,17 @@ ul,ol{list-style:none}
   .reveal{opacity:1;transform:none;transition:none}
   .quote__chrome,.quote__sparkle{animation:none}
 }
+
+/* ---------- Mobile: no horizontal scroll ---------- */
+html,body{overflow-x:clip;max-width:100%}
+@media (max-width:1100px){
+  .works__strip{
+    flex-wrap:wrap;justify-content:center;overflow:visible;
+    width:100%;max-width:100%;padding:0 1rem;gap:1.4rem 1rem;box-sizing:border-box;
+  }
+  .work-card{width:calc(50% - .5rem);max-width:10rem}
+  .work-card__img{width:100%;height:18rem}
+  .work-card__name{white-space:normal;text-align:center}
+  .marquee{max-width:100vw}
+  img{max-width:100%}
+}
