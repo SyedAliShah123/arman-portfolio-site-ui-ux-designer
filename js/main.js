@@ -358,10 +358,10 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
       const y = -lift * 26 + Math.sin(phase * 1.6 + i * 0.9) * lift * 5;
       const rot = (cardPos - pos) * 0.14 * lift;
       const rotY = Math.sin((cardPos - pos) * 0.11) * 22 * Math.max(lift, 0.25);
-      const scale = 1 + lift * 0.07;
+      const scale = 0.94 + lift * 0.16;
       const squeeze = 0.52 + lift * 0.55;
       const bright = 0.68 + lift * 0.55;
-      card.style.transform = `translateY(${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)}) scaleX(${squeeze.toFixed(3)})`;
+      card.style.transform = `translateZ(${(-70 + lift * 190).toFixed(0)}px) translateY(${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)}) scaleX(${squeeze.toFixed(3)})`;
       card.style.filter = `brightness(${bright.toFixed(2)})`;
       card.style.zIndex = lift > 0.35 ? 4 : 1;
       const imgBox = card.querySelector('.work-card__img');
