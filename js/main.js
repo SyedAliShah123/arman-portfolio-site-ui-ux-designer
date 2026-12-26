@@ -182,23 +182,23 @@ document.querySelectorAll('[data-year]').forEach((el) => {
 
   const tick = () => {
     const prev = current;
-    current += (target - current) * 0.07;
+    current += (target - current) * 0.045;
     if (Math.abs(target - current) < 0.0004) current = target;
     const speed = Math.abs(current - prev);
-    stepPhase += speed * 260; // steps advance only while actually walking
+    stepPhase += speed * 105; // steps advance only while actually walking
     const scale = spider.offsetWidth / 390; // path designed at desktop size
     const pos0 = bezier(current);
     const pos = { x: pos0.x * scale, y: pos0.y * scale };
     const ahead = bezier(Math.min(1, current + 0.01));
     const heading = Math.atan2(ahead.y - pos.y, ahead.x - pos.x) * 180 / Math.PI;
     const walking = speed > 0.00012;
-    const bob = walking ? Math.abs(Math.sin(stepPhase)) * -7 : 0;
-    const sway = walking ? Math.sin(stepPhase) * 4.5 : 0;
+    const bob = walking ? Math.abs(Math.sin(stepPhase)) * -4 : 0;
+    const sway = walking ? Math.sin(stepPhase) * 2.5 : 0;
     const legWiggle = 1;
     // Tetrapod gait: alternate leg groups swing while walking
     spider.querySelectorAll('.spider-leg').forEach((leg) => {
       const phase = parseFloat(leg.dataset.phase || 0);
-      const swing = walking ? Math.sin(stepPhase + phase) * 13 : 0;
+      const swing = walking ? Math.sin(stepPhase + phase) * 10 : 0;
       const lift = walking ? Math.max(0, Math.sin(stepPhase + phase + 1.2)) * 0.03 : 0;
       leg.style.transform = `rotate(${swing}deg) scale(${1 + lift})`;
     });
