@@ -740,3 +740,7 @@ html,body{overflow-x:clip;max-width:100%}
 .work-card{margin:0!important}
 .work-card{margin:0 -2.35rem!important}
 .work-card{margin:0 -1.95rem!important}
+
+/* Quote text reveal */
+.quote .display .w{opacity:.14;transition:opacity .35s ease}
+.quote .display .w.on{opacity:1}
