@@ -234,3 +234,12 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   window.addEventListener('resize', onScroll);
   onScroll();
 })();
+
+// Process cards: cursor spotlight follows mouse inside each card
+document.querySelectorAll('.process-card').forEach((card) => {
+  card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
