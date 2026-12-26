@@ -729,3 +729,8 @@ html,body{overflow-x:clip;max-width:100%}
   background-position:var(--fold,50%) 0;
   mix-blend-mode:overlay;
 }
+
+/* Cards themselves shaped as wave, no shine folds */
+.work-card__img::after{display:none!important}
+.works__strip{perspective:1200px}
+.work-card{transform-style:preserve-3d}
