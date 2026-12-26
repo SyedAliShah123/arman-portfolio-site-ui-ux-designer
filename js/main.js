@@ -424,3 +424,18 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+/* Get In Touch marquee */
+(() => {
+  const t = document.querySelector('.contact__title');
+  if (!t) return;
+  const track = document.createElement('span');
+  track.className = 'contact__track';
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('span');
+    s.textContent = 'Get In Touch';
+    track.appendChild(s);
+  }
+  t.textContent = '';
+  t.appendChild(track);
+})();
