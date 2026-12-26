@@ -357,13 +357,25 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
       const lift = Math.max(0, 1 - dist / 26);
       const y = -lift * 26 + Math.sin(phase * 1.6 + i * 0.9) * lift * 5;
       const rot = (cardPos - pos) * 0.14 * lift;
+      const rotY = Math.sin((cardPos - pos) * 0.11) * 22 * Math.max(lift, 0.25);
       const scale = 1 + lift * 0.07;
       const bright = 1 + lift * 0.28;
-      card.style.transform = `translateY(${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      card.style.transform = `translateY(${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
       card.style.filter = `brightness(${bright.toFixed(2)})`;
       card.style.zIndex = lift > 0.35 ? 4 : 1;
       const imgBox = card.querySelector('.work-card__img');
-      if (imgBox) imgBox.style.setProperty('--fold', (50 + (pos - cardPos) * 2.4) + '%');
+      if (imgBox) {
+        // Wavy top/bottom edges: card shape itself is a wave segment
+        const amp = 2.2 + lift * 3.4;
+        const top = [], bottom = [];
+        for (let k = 0; k <= 8; k++) {
+          const x = k / 8 * 100;
+          const w = Math.sin(phase * 1.4 + (cardPos + x * 0.09 - pos) * 0.22) * amp;
+          top.push(`${x}% ${(2.5 + w).toFixed(2)}%`);
+          bottom.unshift(`${x}% ${(97.5 + w).toFixed(2)}%`);
+        }
+        imgBox.style.clipPath = `polygon(${top.join(',')},${bottom.join(',')})`;
+      }
     });
     if (Math.abs(target - pos) > 0.05 || dragging) raf = requestAnimationFrame(render);
     else raf = null;
