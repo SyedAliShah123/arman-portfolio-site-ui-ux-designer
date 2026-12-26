@@ -163,21 +163,27 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   if (!about || !spider) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Path in px relative to spider home: start -> control -> web (bottom-left)
-  const P0 = { x: 0, y: 0 };
-  const P1 = { x: -430, y: 430 };
-  const P2 = { x: -735, y: 930 };
+  // Path in px relative to spider home: home -> left web -> behind
+  // process cards -> right-bottom shell. Behind cards/text via z-index.
+  const WAYPOINTS = [
+    { x: 0, y: 0 },
+    { x: -430, y: 430 },
+    { x: -735, y: 930 },   // left web
+    { x: -380, y: 1230 },
+    { x: 180, y: 1420 },   // behind process cards
+    { x: 640, y: 1620 },   // right-bottom shell
+  ];
   let target = 0;   // scroll progress 0..1
   let current = 0;  // smoothed progress
   let raf = null;
   let stepPhase = 0;
 
   const bezier = (t) => {
-    const u = 1 - t;
-    return {
-      x: u * u * P0.x + 2 * u * t * P1.x + t * t * P2.x,
-      y: u * u * P0.y + 2 * u * t * P1.y + t * t * P2.y,
-    };
+    const seg = Math.min(WAYPOINTS.length - 2, Math.floor(t * (WAYPOINTS.length - 1)));
+    const local = t * (WAYPOINTS.length - 1) - seg;
+    const smooth = local * local * (3 - 2 * local);
+    const a = WAYPOINTS[seg], b = WAYPOINTS[seg + 1];
+    return { x: a.x + (b.x - a.x) * smooth, y: a.y + (b.y - a.y) * smooth };
   };
 
   const tick = () => {
@@ -203,7 +209,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
       leg.style.transform = `rotate(${swing}deg) scale(${1 + lift})`;
     });
     // Face travel direction (spider art faces down), settle upright on web
-    const face = current > 0.97 ? 0 : Math.max(-38, Math.min(38, (heading - 90) * 0.55));
+    const face = current > 0.97 || (current > 0.36 && current < 0.44) ? 0 : Math.max(-38, Math.min(38, (heading - 90) * 0.55));
     spider.style.transform =
       `translate(${pos.x}px, ${pos.y + bob}px) rotate(${face + sway}deg) scale(1, ${legWiggle})`;
     if (current !== target || walking) raf = requestAnimationFrame(tick);
@@ -215,7 +221,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
     const r = about.getBoundingClientRect();
     const vh = window.innerHeight;
     // 0 when About top reaches viewport bottom area, 1 near section end
-    target = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height * 0.95)));
+    target = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height * 1.85)));
     start();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
