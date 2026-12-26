@@ -298,3 +298,56 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   }, { threshold: 0.18 });
   targets.forEach((el) => io.observe(el));
 })();
+
+// Selected Works v2: one curtain over the whole strip, yellow dot drags
+// it with a wave edge; clicking a card opens a popup.
+(() => {
+  const strip = document.querySelector('.works__strip');
+  const dot = document.querySelector('.works__dot');
+  if (!strip || !dot) return;
+  const curtain = document.createElement('div');
+  curtain.className = 'works__curtain';
+  strip.appendChild(curtain);
+  let pos = 50, target = 50, phase = 0, raf = null, dragging = false;
+
+  const render = () => {
+    pos += (target - pos) * 0.14;
+    phase += 0.08 + Math.abs(target - pos) * 0.01;
+    const pts = [];
+    const steps = 24;
+    for (let i = 0; i <= steps; i++) {
+      const y = i / steps * 100;
+      const wave = Math.sin(phase + i * 0.85) * (1.2 + Math.abs(target - pos) * 0.12);
+      pts.push(`${Math.max(0, Math.min(100, pos + wave))}% ${y}%`);
+    }
+    curtain.style.clipPath = `polygon(${pts.join(',')},100% 100%,100% 0)`;
+    dot.style.transform = `translateX(${(pos - 50) / 100 * strip.clientWidth}px)`;
+    if (Math.abs(target - pos) > 0.05 || dragging) raf = requestAnimationFrame(render);
+    else raf = null;
+  };
+  const start = () => { if (!raf) raf = requestAnimationFrame(render); };
+  const setFromX = (clientX) => {
+    const r = strip.getBoundingClientRect();
+    target = Math.max(2, Math.min(98, (clientX - r.left) / r.width * 100));
+    start();
+  };
+  dot.addEventListener('pointerdown', (e) => {
+    dragging = true; dot.setPointerCapture(e.pointerId); setFromX(e.clientX); e.preventDefault();
+  });
+  dot.addEventListener('pointermove', (e) => { if (dragging) setFromX(e.clientX); });
+  const stop = () => { dragging = false; start(); };
+  dot.addEventListener('pointerup', stop);
+  dot.addEventListener('pointercancel', stop);
+  start();
+
+  // Card click popup
+  const popup = document.createElement('div');
+  popup.className = 'work-popup'; popup.hidden = true;
+  popup.innerHTML = '<div class="work-popup__box"><button class="work-popup__close" aria-label="Close">×</button><p>01 / Project</p><h3>Cool Towel</h3><p>Product design case study. Research, structure and interface design for a real product problem.</p><p><strong>UI/UX · Research · Prototype</strong></p></div>';
+  document.body.appendChild(popup);
+  popup.querySelector('.work-popup__close').addEventListener('click', () => { popup.hidden = true; });
+  popup.addEventListener('click', (e) => { if (e.target === popup) popup.hidden = true; });
+  document.querySelectorAll('.work-card:not(.work-card--center)').forEach((card) => {
+    card.addEventListener('click', () => { popup.hidden = false; });
+  });
+})();
