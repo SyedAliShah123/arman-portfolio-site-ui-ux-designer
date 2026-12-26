@@ -744,3 +744,9 @@ html,body{overflow-x:clip;max-width:100%}
 /* Quote text reveal */
 .quote .display .w{opacity:.14;transition:opacity .35s ease}
 .quote .display .w.on{opacity:1}
+
+/* Get In Touch infinite scroll left behind form */
+.contact__title{justify-content:flex-start;overflow:hidden}
+.contact__track{display:flex;gap:6rem;padding-right:6rem;animation:contact-scroll 22s linear infinite;will-change:transform}
+@keyframes contact-scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.contact__track{animation:none}}
