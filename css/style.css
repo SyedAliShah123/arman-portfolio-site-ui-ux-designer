@@ -734,3 +734,7 @@ html,body{overflow-x:clip;max-width:100%}
 .work-card__img::after{display:none!important}
 .works__strip{perspective:1200px}
 .work-card{transform-style:preserve-3d}
+
+/* No gap between cards, curtain bulge outward */
+.works__strip{gap:0!important}
+.work-card{margin:0!important}
