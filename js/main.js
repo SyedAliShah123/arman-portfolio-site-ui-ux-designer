@@ -350,6 +350,19 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     boltGlow.setAttribute('points', boltPts.join(' '));
     boltCore.setAttribute('points', boltPts.join(' '));
     dot.style.transform = `translateX(${(pos - 50) / 100 * strip.clientWidth}px)`;
+    // Wave travels through the cards themselves
+    strip.querySelectorAll('.work-card').forEach((card, i, all) => {
+      const cardPos = (i + 0.5) / all.length * 100;
+      const dist = Math.abs(cardPos - pos);
+      const lift = Math.max(0, 1 - dist / 26);
+      const y = -lift * 26 + Math.sin(phase * 1.6 + i * 0.9) * lift * 5;
+      const rot = (cardPos - pos) * 0.14 * lift;
+      const scale = 1 + lift * 0.07;
+      const bright = 1 + lift * 0.28;
+      card.style.transform = `translateY(${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      card.style.filter = `brightness(${bright.toFixed(2)})`;
+      card.style.zIndex = lift > 0.35 ? 4 : 1;
+    });
     if (Math.abs(target - pos) > 0.05 || dragging) raf = requestAnimationFrame(render);
     else raf = null;
   };
