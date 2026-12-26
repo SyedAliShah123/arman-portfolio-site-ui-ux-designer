@@ -362,6 +362,8 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
       card.style.transform = `translateY(${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       card.style.filter = `brightness(${bright.toFixed(2)})`;
       card.style.zIndex = lift > 0.35 ? 4 : 1;
+      const imgBox = card.querySelector('.work-card__img');
+      if (imgBox) imgBox.style.setProperty('--fold', (50 + (pos - cardPos) * 2.4) + '%');
     });
     if (Math.abs(target - pos) > 0.05 || dragging) raf = requestAnimationFrame(render);
     else raf = null;
