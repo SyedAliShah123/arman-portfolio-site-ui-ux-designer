@@ -153,39 +153,65 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
-// About spider: follows the cursor inside the About section with lag,
-// tilting toward its movement, then drifts back home when cursor leaves.
+
+// About spider: walks with scroll from its home position down to the web
+// at the bottom-left, with a stepping bob/tilt while moving. Scrolling
+// back up walks it home. Reduced-motion keeps it still.
 (() => {
   const about = document.querySelector('.about');
   const spider = document.querySelector('.about__spider');
   if (!about || !spider) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  let tx = 0, ty = 0, x = 0, y = 0, rot = 0, raf = null;
+
+  // Path in px relative to spider home: start -> control -> web (bottom-left)
+  const P0 = { x: 0, y: 0 };
+  const P1 = { x: -430, y: 430 };
+  const P2 = { x: -735, y: 930 };
+  let target = 0;   // scroll progress 0..1
+  let current = 0;  // smoothed progress
+  let raf = null;
+  let stepPhase = 0;
+
+  const bezier = (t) => {
+    const u = 1 - t;
+    return {
+      x: u * u * P0.x + 2 * u * t * P1.x + t * t * P2.x,
+      y: u * u * P0.y + 2 * u * t * P1.y + t * t * P2.y,
+    };
+  };
 
   const tick = () => {
-    const px = x, py = y;
-    x += (tx - x) * 0.045;
-    y += (ty - y) * 0.045;
-    const vx = x - px;
-    rot += ((Math.max(-18, Math.min(18, vx * 2.2))) - rot) * 0.08;
-    spider.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
-    if (Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1 || Math.abs(rot) > 0.05) {
-      raf = requestAnimationFrame(tick);
-    } else {
-      raf = null;
-    }
+    const prev = current;
+    current += (target - current) * 0.07;
+    if (Math.abs(target - current) < 0.0004) current = target;
+    const speed = Math.abs(current - prev);
+    stepPhase += speed * 260; // steps advance only while actually walking
+    const scale = spider.offsetWidth / 390; // path designed at desktop size
+    const pos0 = bezier(current);
+    const pos = { x: pos0.x * scale, y: pos0.y * scale };
+    const ahead = bezier(Math.min(1, current + 0.01));
+    const heading = Math.atan2(ahead.y - pos.y, ahead.x - pos.x) * 180 / Math.PI;
+    const walking = speed > 0.00012;
+    const bob = walking ? Math.abs(Math.sin(stepPhase)) * -7 : 0;
+    const sway = walking ? Math.sin(stepPhase) * 4.5 : 0;
+    const legWiggle = walking ? 1 + Math.sin(stepPhase * 2) * 0.018 : 1;
+    // Face travel direction (spider art faces down), settle upright on web
+    const face = current > 0.97 ? 0 : Math.max(-38, Math.min(38, (heading - 90) * 0.55));
+    spider.style.transform =
+      `translate(${pos.x}px, ${pos.y + bob}px) rotate(${face + sway}deg) scale(1, ${legWiggle})`;
+    if (current !== target || walking) raf = requestAnimationFrame(tick);
+    else raf = null;
   };
   const start = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
-  about.addEventListener('pointermove', (e) => {
-    const s = spider.getBoundingClientRect();
-    const cx = s.left + s.width / 2 - x;
-    const cy = s.top + s.height / 2 - y;
-    // follow at a distance, capped so it stays in its area
-    tx = Math.max(-260, Math.min(420, (e.clientX - cx) * 0.55));
-    ty = Math.max(-60, Math.min(520, (e.clientY - cy) * 0.55));
+  const onScroll = () => {
+    const r = about.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // 0 when About top reaches viewport bottom area, 1 near section end
+    target = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height * 0.95)));
     start();
-  });
-  about.addEventListener('pointerleave', () => { tx = 0; ty = 0; start(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
 })();
