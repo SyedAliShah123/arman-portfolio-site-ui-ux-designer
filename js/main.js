@@ -188,7 +188,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
 
   const tick = () => {
     const prev = current;
-    current += (target - current) * 0.045;
+    current += (target - current) * 0.22;
     if (Math.abs(target - current) < 0.0004) current = target;
     const speed = Math.abs(current - prev);
     stepPhase += speed * 105; // steps advance only while actually walking
