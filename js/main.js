@@ -328,7 +328,19 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
       const wave = Math.sin(phase + i * 0.85) * (1.2 + Math.abs(target - pos) * 0.12);
       pts.push(`${Math.max(0, Math.min(100, pos + wave))}% ${y}%`);
     }
-    curtain.style.clipPath = `polygon(${pts.join(',')},100% 100%,100% 0)`;
+    const bandPts = [];
+    for (let i = 0; i <= steps; i++) {
+      const y = i / steps * 100;
+      const wave = Math.sin(phase + i * 0.85) * (1.2 + Math.abs(target - pos) * 0.12);
+      bandPts.push(`${Math.max(0, Math.min(100, pos - 11 + wave + (50 - y) * 0.06))}% ${y}%`);
+    }
+    const bandRight = [];
+    for (let i = steps; i >= 0; i--) {
+      const y = i / steps * 100;
+      const wave = Math.sin(phase + i * 0.85) * (1.2 + Math.abs(target - pos) * 0.12);
+      bandRight.push(`${Math.max(0, Math.min(100, pos + 11 + wave + (50 - y) * 0.06))}% ${y}%`);
+    }
+    curtain.style.clipPath = `polygon(${bandPts.join(',')},${bandRight.join(',')})`;
     const boltPts = [];
     for (let i = 0; i <= steps; i++) {
       const y = i / steps * 600;
