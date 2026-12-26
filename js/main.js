@@ -177,6 +177,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   let current = 0;  // smoothed progress
   let raf = null;
   let stepPhase = 0;
+  let faceAngle = 0;
 
   const bezier = (t) => {
     const seg = Math.min(WAYPOINTS.length - 2, Math.floor(t * (WAYPOINTS.length - 1)));
@@ -208,8 +209,13 @@ document.querySelectorAll('[data-year]').forEach((el) => {
       const lift = walking ? Math.max(0, Math.sin(stepPhase + phase + 1.2)) * 0.03 : 0;
       leg.style.transform = `rotate(${swing}deg) scale(${1 + lift})`;
     });
-    // Face travel direction (spider art faces down), settle upright on web
-    const face = current > 0.97 || (current > 0.36 && current < 0.44) ? 0 : Math.max(-38, Math.min(38, (heading - 90) * 0.55));
+    // Face travel direction fully (spider art faces down), both ways
+    const dir = target >= current ? 1 : -1;
+    let want = heading - 90 + (dir < 0 ? 180 : 0);
+    want = ((want + 540) % 360) - 180;
+    let diff = ((want - faceAngle + 540) % 360) - 180;
+    faceAngle += diff * 0.12;
+    const face = faceAngle;
     spider.style.transform =
       `translate(${pos.x}px, ${pos.y + bob}px) rotate(${face + sway}deg) scale(1, ${legWiggle})`;
     if (current !== target || walking) raf = requestAnimationFrame(tick);
