@@ -198,7 +198,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
     // Tetrapod gait: alternate leg groups swing while walking
     spider.querySelectorAll('.spider-leg').forEach((leg) => {
       const phase = parseFloat(leg.dataset.phase || 0);
-      const swing = walking ? Math.sin(stepPhase + phase) * 8 : 0;
+      const swing = walking ? Math.sin(stepPhase + phase) * 13 : 0;
       const lift = walking ? Math.max(0, Math.sin(stepPhase + phase + 1.2)) * 0.03 : 0;
       leg.style.transform = `rotate(${swing}deg) scale(${1 + lift})`;
     });
