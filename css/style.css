@@ -750,3 +750,4 @@ html,body{overflow-x:clip;max-width:100%}
 .contact__track{display:flex;gap:6rem;padding-right:6rem;animation:contact-scroll 22s linear infinite;will-change:transform}
 @keyframes contact-scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.contact__track{animation:none}}
+.footer__stickers .badge,.footer__stickers .sticker{will-change:transform}
