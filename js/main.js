@@ -396,3 +396,31 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     card.addEventListener('click', () => { popup.hidden = false; });
   });
 })();
+
+/* Quote word-by-word reveal on scroll */
+(() => {
+  const el = document.querySelector('.quote .display');
+  if (!el) return;
+  const walk = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (/^\s+$/.test(part) || !part) frag.appendChild(document.createTextNode(part));
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s); }
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  };
+  walk(el);
+  const words = [...el.querySelectorAll('.w')];
+  const update = () => {
+    const r = el.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+    const count = Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < count));
+  };
+  addEventListener('scroll', update, { passive: true });
+  update();
+})();
