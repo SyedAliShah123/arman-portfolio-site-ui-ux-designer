@@ -268,16 +268,16 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     const pct = Math.max(0, Math.min(100, (clientX - r.left) / r.width * 100));
     box.style.setProperty('--pos', pct + '%');
   };
-  handle.addEventListener('pointerdown', (e) => {
+  box.addEventListener('pointerdown', (e) => {
     dragging = true;
-    handle.setPointerCapture(e.pointerId);
+    box.setPointerCapture(e.pointerId);
     setPos(e.clientX);
     e.preventDefault();
   });
-  handle.addEventListener('pointermove', (e) => { if (dragging) setPos(e.clientX); });
+  box.addEventListener('pointermove', (e) => { if (dragging) setPos(e.clientX); });
   const stop = () => { dragging = false; };
-  handle.addEventListener('pointerup', stop);
-  handle.addEventListener('pointercancel', stop);
+  box.addEventListener('pointerup', stop);
+  box.addEventListener('pointercancel', stop);
 });
 
 // Remaining sections: scroll reveal for titles, services, quote, contact, footer
