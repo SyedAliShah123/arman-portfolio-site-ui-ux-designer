@@ -738,3 +738,4 @@ html,body{overflow-x:clip;max-width:100%}
 /* No gap between cards, curtain bulge outward */
 .works__strip{gap:0!important}
 .work-card{margin:0!important}
+.work-card{margin:0 -2.35rem!important}
