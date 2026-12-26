@@ -665,3 +665,28 @@ html,body{overflow-x:clip;max-width:100%}
   .marquee{max-width:100vw}
   img{max-width:100%}
 }
+
+/* Selected Works: one curtain over whole strip, yellow dot drag, wave edge */
+.work-card__handle{display:none!important}
+.work-card__base{display:none!important}
+.work-card__curtain{clip-path:none!important}
+.works__strip{--curtain:50%}
+.works__curtain{
+  position:absolute;inset:-1rem 0;z-index:5;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2.2rem,rgba(255,255,255,.10) 2.2rem 3.4rem,rgba(0,0,0,.05) 3.4rem 5rem),
+    linear-gradient(180deg,#f9c108,#e0a800);
+  box-shadow:-1.2rem 0 2.5rem rgba(0,0,0,.35);
+}
+.works__dot{
+  position:relative;z-index:6;cursor:ew-resize;touch-action:none;
+  width:2.6rem;height:2.6rem;margin-top:2.2rem;
+  box-shadow:0 0 0 .45rem rgba(249,193,8,.25),0 8px 20px rgba(0,0,0,.45);
+}
+.works__dot::after{content:"<>";position:absolute;inset:0;display:grid;place-items:center;color:var(--black);font-weight:800;font-size:.85rem}
+.work-card{cursor:pointer}
+.work-popup{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(10,10,10,.78);backdrop-filter:blur(6px)}
+.work-popup[hidden]{display:none}
+.work-popup__box{background:var(--yellow);color:var(--black);width:min(34rem,92vw);border-radius:1.5rem;padding:2.2rem;position:relative}
+.work-popup__box h3{font-family:var(--font-display);font-size:3rem;line-height:1;text-transform:uppercase;margin:.4rem 0 1rem}
+.work-popup__close{position:absolute;top:1rem;right:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:var(--black);color:var(--snow);font-size:1.2rem;cursor:pointer}
