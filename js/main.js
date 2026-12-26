@@ -308,6 +308,14 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   const curtain = document.createElement('div');
   curtain.className = 'works__curtain';
   strip.appendChild(curtain);
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','works__lightning');
+  svg.setAttribute('viewBox','0 0 1000 600');
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.innerHTML = '<polyline class="bolt-glow"/><polyline class="bolt-core"/>';
+  strip.appendChild(svg);
+  const boltGlow = svg.querySelector('.bolt-glow');
+  const boltCore = svg.querySelector('.bolt-core');
   let pos = 50, target = 50, phase = 0, raf = null, dragging = false;
 
   const render = () => {
@@ -321,6 +329,14 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
       pts.push(`${Math.max(0, Math.min(100, pos + wave))}% ${y}%`);
     }
     curtain.style.clipPath = `polygon(${pts.join(',')},100% 100%,100% 0)`;
+    const boltPts = [];
+    for (let i = 0; i <= steps; i++) {
+      const y = i / steps * 600;
+      const jag = (Math.sin(phase * 2.7 + i * 2.39) + Math.sin(phase * 5.1 + i * 5.7) * 0.6) * (6 + Math.abs(target - pos) * 0.55);
+      boltPts.push(`${(pos / 100 * 1000 + jag).toFixed(1)},${y.toFixed(1)}`);
+    }
+    boltGlow.setAttribute('points', boltPts.join(' '));
+    boltCore.setAttribute('points', boltPts.join(' '));
     dot.style.transform = `translateX(${(pos - 50) / 100 * strip.clientWidth}px)`;
     if (Math.abs(target - pos) > 0.05 || dragging) raf = requestAnimationFrame(render);
     else raf = null;
