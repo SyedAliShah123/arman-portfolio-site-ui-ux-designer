@@ -718,3 +718,14 @@ html,body{overflow-x:clip;max-width:100%}
 /* Wave moves the cards themselves, no overlay layer */
 .works__curtain{display:none!important}
 .work-card{will-change:transform}
+
+/* Curtain folds inside each card, moving with wave point */
+.work-card__img::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(90deg,
+    rgba(0,0,0,.34) 0%,rgba(255,255,255,.16) 8%,rgba(0,0,0,.05) 16%,
+    rgba(0,0,0,.38) 24%,rgba(255,255,255,.20) 32%,rgba(0,0,0,.06) 40%);
+  background-size:220% 100%;
+  background-position:var(--fold,50%) 0;
+  mix-blend-mode:overlay;
+}
