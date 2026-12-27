@@ -574,3 +574,17 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   addEventListener('pointermove',(e)=>{ if(down) strip.scrollLeft = startL - (e.clientX-startX); });
   addEventListener('pointerup',()=>down=false);
 })();
+
+/* Works carousel prev/next buttons + robust drag */
+(() => {
+  const strip = document.querySelector('.works__strip');
+  if (!strip) return;
+  strip.setAttribute('data-lenis-prevent', '');
+  const nav = document.createElement('div');
+  nav.className = 'works__nav';
+  nav.innerHTML = '<button type="button" aria-label="Previous project">&#8592;</button><button type="button" aria-label="Next project">&#8594;</button>';
+  strip.after(nav);
+  const step = () => Math.min(strip.clientWidth * 0.82, 340);
+  nav.children[0].addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: 'smooth' }));
+  nav.children[1].addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
+})();
