@@ -883,3 +883,9 @@ html,body{overflow-x:clip;max-width:100%}
   .works__nav button{width:3.4rem;height:3.4rem;border-radius:50%;border:0;background:var(--yellow);color:var(--black);font-size:1.3rem;font-weight:700;cursor:pointer}
   .works__strip{touch-action:pan-x!important}
 }
+
+/* Hamburger becomes close X when menu open */
+.nav-toggle span{transition:transform .35s ease,opacity .25s ease}
+body.menu-open .nav-toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+body.menu-open .nav-toggle span:nth-child(2){opacity:0}
+body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
