@@ -900,3 +900,6 @@ body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-
   .footer__stickers .badge{overflow:visible}
   .badge__label{font-size:.62rem;letter-spacing:.02em;white-space:normal;text-align:center;max-width:90%}
 }
+@media (max-width:1100px){
+  .works__strip{touch-action:pan-x pan-y!important;overscroll-behavior-x:contain}
+}
