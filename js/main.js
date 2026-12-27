@@ -448,18 +448,19 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   let drag = null, lastX=0,lastY=0,lastT=0, running=false;
   const tick = () => {
     let active=false;
+    const floorY = innerWidth <= 1100 ? 0 : 90;
     items.forEach((it)=>{
       if(!it.held){
         it.vy += 0.55; // gravity
         it.vx *= 0.985; it.vy *= 0.995; it.vr *= 0.96;
         it.x += it.vx; it.y += it.vy; it.rot += it.vr;
-        if(it.y > 90){ it.y=90; it.vy *= -0.32; it.vx *= 0.82; it.vr *= 0.6; }
+        if(it.y > floorY){ it.y=floorY; it.vy *= -0.32; it.vx *= 0.82; it.vr *= 0.6; }
         if(it.y < -190){ it.y=-190; it.vy *= -0.3; }
         if(it.x > 420){ it.x=420; it.vx *= -0.35; }
         if(it.x < -420){ it.x=-420; it.vx *= -0.35; }
       }
       it.el.style.transform = `translate(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px) rotate(${it.rot.toFixed(1)}deg)`;
-      if(Math.abs(it.vx)+Math.abs(it.vy)>0.25 || it.y<89) active=true;
+      if(Math.abs(it.vx)+Math.abs(it.vy)>0.25 || it.y<floorY-1) active=true;
     });
     // simple collisions push apart
     for(let i=0;i<items.length;i++) for(let j=i+1;j<items.length;j++){
