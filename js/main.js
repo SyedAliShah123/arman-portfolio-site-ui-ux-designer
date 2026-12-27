@@ -588,3 +588,18 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   nav.children[0].addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: 'smooth' }));
   nav.children[1].addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
 })();
+
+/* Works carousel touch drag (manual) */
+(() => {
+  const strip = document.querySelector('.works__strip');
+  if (!strip) return;
+  strip.querySelectorAll('img').forEach(i => i.draggable = false);
+  let sx=0, sl=0, sy=0, horiz=false;
+  strip.addEventListener('touchstart', (e) => { if(innerWidth>1100) return; sx=e.touches[0].clientX; sy=e.touches[0].clientY; sl=strip.scrollLeft; horiz=false; }, {passive:true});
+  strip.addEventListener('touchmove', (e) => {
+    if(innerWidth>1100) return;
+    const dx=e.touches[0].clientX-sx, dy=e.touches[0].clientY-sy;
+    if(!horiz && Math.abs(dx)>Math.abs(dy) && Math.abs(dx)>6) horiz=true;
+    if(horiz){ e.preventDefault(); strip.scrollLeft = sl - dx; }
+  }, {passive:false});
+})();
