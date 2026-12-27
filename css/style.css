@@ -889,3 +889,10 @@ html,body{overflow-x:clip;max-width:100%}
 body.menu-open .nav-toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 body.menu-open .nav-toggle span:nth-child(2){opacity:0}
 body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media (max-width:1100px){
+  .service{padding-left:4.7rem}
+  .service__badge{width:4.1rem;height:4.1rem}
+  .service__badge img{width:2rem;height:2rem}
+  .service h3{font-size:1.7rem;white-space:nowrap}
+  .service__pill{margin-left:-4.7rem}
+}
