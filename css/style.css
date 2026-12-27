@@ -818,3 +818,6 @@ html,body{overflow-x:clip;max-width:100%}
   .service__pill{position:static!important;width:auto!important;margin-top:.9rem;margin-left:-6.2rem;font-size:1.05rem;padding:.9rem 1.2rem}
   .service__pin{display:none}
 }
+@media (max-width:1100px){
+  .back-to-top-float{right:1rem;bottom:5.2rem;width:3.1rem;height:3.1rem}
+}
