@@ -456,8 +456,9 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
         it.x += it.vx; it.y += it.vy; it.rot += it.vr;
         if(it.y > floorY){ it.y=floorY; it.vy *= -0.32; it.vx *= 0.82; it.vr *= 0.6; }
         if(it.y < -190){ it.y=-190; it.vy *= -0.3; }
-        if(it.x > 420){ it.x=420; it.vx *= -0.35; }
-        if(it.x < -420){ it.x=-420; it.vx *= -0.35; }
+        const maxX = innerWidth <= 1100 ? 36 : 420;
+        if(it.x > maxX){ it.x=maxX; it.vx *= -0.35; }
+        if(it.x < -maxX){ it.x=-maxX; it.vx *= -0.35; }
       }
       it.el.style.transform = `translate(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px) rotate(${it.rot.toFixed(1)}deg)`;
       if(Math.abs(it.vx)+Math.abs(it.vy)>0.25 || it.y<floorY-1) active=true;
