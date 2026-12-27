@@ -759,3 +759,5 @@ html,body{overflow-x:clip;max-width:100%}
 .service{opacity:.18;transition:opacity .6s ease,transform .6s ease;transform:translateY(1.2rem)}
 .service.on{opacity:1;transform:none}
 .services__end--start{z-index:6;box-shadow:0 0 0 .5rem rgba(249,193,8,.55)}
+.services__end--start{z-index:1!important}
+.service{z-index:3}
