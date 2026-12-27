@@ -751,3 +751,6 @@ html,body{overflow-x:clip;max-width:100%}
 @keyframes contact-scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.contact__track{animation:none}}
 .footer__stickers .badge,.footer__stickers .sticker{will-change:transform}
+.footer__stickers{cursor:grab}
+.footer__stickers .badge,.footer__stickers .sticker{cursor:grab;touch-action:none;user-select:none}
+.footer__stickers .grabbing{cursor:grabbing!important;z-index:20}
