@@ -919,3 +919,8 @@ body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-
 @media (max-width:1100px){
   .about__stat{font-size:clamp(1.7rem,8.2vw,2.6rem)!important}
 }
+@media (max-width:1100px){
+  .service h3{margin-left:0!important}
+  .service{padding-left:5.1rem}
+  .service__pill{margin-left:-5.1rem}
+}
