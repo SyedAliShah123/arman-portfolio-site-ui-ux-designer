@@ -754,3 +754,8 @@ html,body{overflow-x:clip;max-width:100%}
 .footer__stickers{cursor:grab}
 .footer__stickers .badge,.footer__stickers .sticker{cursor:grab;touch-action:none;user-select:none}
 .footer__stickers .grabbing{cursor:grabbing!important;z-index:20}
+
+/* What I Do snake dot + details reveal */
+.service{opacity:.18;transition:opacity .6s ease,transform .6s ease;transform:translateY(1.2rem)}
+.service.on{opacity:1;transform:none}
+.services__end--start{z-index:6;box-shadow:0 0 0 .5rem rgba(249,193,8,.55)}
