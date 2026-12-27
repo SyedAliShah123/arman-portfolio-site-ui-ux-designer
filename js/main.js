@@ -440,36 +440,68 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   t.appendChild(track);
 })();
 
-/* Footer stickers/badges: free physics, pushed by cursor/touch like objects in a box */
+/* Footer grab physics like Hunain skills: grab, drag, throw, gravity, floor, collisions */
 (() => {
   const box = document.querySelector('.footer__stickers');
   if (!box) return;
-  const items = [...box.querySelectorAll('.badge,.sticker')].map((el) => ({ el, x: 0, y: 0, vx: 0, vy: 0, rot: 0, vr: 0 }));
-  let px = -9999, py = -9999, running = false;
+  const items = [...box.querySelectorAll('.badge,.sticker')].map((el) => ({ el, x:0,y:0,vx:0,vy:0,rot:0,vr:0,held:false }));
+  let drag = null, lastX=0,lastY=0,lastT=0, running=false;
   const tick = () => {
-    let active = false;
-    const br = box.getBoundingClientRect();
-    items.forEach((it) => {
-      const r = it.el.getBoundingClientRect();
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const dx = cx - px, dy = cy - py;
-      const d = Math.hypot(dx, dy);
-      if (d < 190 && d > 0.1) {
-        const f = (190 - d) / 190 * 2.6;
-        it.vx += dx / d * f; it.vy += dy / d * f; it.vr += (Math.random() - 0.5) * f * 1.6;
+    let active=false;
+    items.forEach((it)=>{
+      if(!it.held){
+        it.vy += 0.55; // gravity
+        it.vx *= 0.985; it.vy *= 0.995; it.vr *= 0.96;
+        it.x += it.vx; it.y += it.vy; it.rot += it.vr;
+        if(it.y > 90){ it.y=90; it.vy *= -0.32; it.vx *= 0.82; it.vr *= 0.6; }
+        if(it.y < -190){ it.y=-190; it.vy *= -0.3; }
+        if(it.x > 420){ it.x=420; it.vx *= -0.35; }
+        if(it.x < -420){ it.x=-420; it.vx *= -0.35; }
       }
-      it.vx += -it.x * 0.012; it.vy += -it.y * 0.012; it.vr += -it.rot * 0.02;
-      it.vx *= 0.9; it.vy *= 0.9; it.vr *= 0.9;
-      it.x += it.vx; it.y += it.vy; it.rot += it.vr;
-      it.x = Math.max(-130, Math.min(130, it.x));
-      it.y = Math.max(-70, Math.min(70, it.y));
       it.el.style.transform = `translate(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px) rotate(${it.rot.toFixed(1)}deg)`;
-      if (Math.abs(it.vx) + Math.abs(it.vy) + Math.abs(it.x) + Math.abs(it.y) > 0.4) active = true;
+      if(Math.abs(it.vx)+Math.abs(it.vy)>0.25 || it.y<89) active=true;
     });
-    if (active || px > -9000) requestAnimationFrame(tick);
-    else running = false;
+    // simple collisions push apart
+    for(let i=0;i<items.length;i++) for(let j=i+1;j<items.length;j++){
+      const a=items[i],b=items[j];
+      const ra=a.el.getBoundingClientRect(), rb=b.el.getBoundingClientRect();
+      const dx=(rb.left+rb.width/2)-(ra.left+ra.width/2), dy=(rb.top+rb.height/2)-(ra.top+ra.height/2);
+      const d=Math.hypot(dx,dy), min=(ra.width+rb.width)/2*0.62;
+      if(d>0.1 && d<min){
+        const push=(min-d)/min*1.4;
+        if(!a.held){a.vx-=dx/d*push;a.vy-=dy/d*push*0.5;}
+        if(!b.held){b.vx+=dx/d*push;b.vy+=dy/d*push*0.5;}
+      }
+    }
+    if(active || drag) requestAnimationFrame(tick); else running=false;
   };
-  const start = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
-  box.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; start(); });
-  box.addEventListener('pointerleave', () => { px = -9999; py = -9999; start(); });
+  const start=()=>{if(!running){running=true;requestAnimationFrame(tick);}};
+  items.forEach((it)=>{
+    it.el.addEventListener('pointerdown',(e)=>{
+      e.preventDefault();
+      drag=it; it.held=true; it.vx=it.vy=it.vr=0;
+      it.el.classList.add('grabbing');
+      it.el.setPointerCapture(e.pointerId);
+      lastX=e.clientX; lastY=e.clientY; lastT=performance.now();
+      start();
+    });
+    it.el.addEventListener('pointermove',(e)=>{
+      if(drag!==it) return;
+      const now=performance.now(), dt=Math.max(1,now-lastT);
+      const dx=e.clientX-lastX, dy=e.clientY-lastY;
+      it.x+=dx; it.y+=dy;
+      it.vx=dx/dt*16; it.vy=dy/dt*16; it.vr=dx*0.06;
+      lastX=e.clientX; lastY=e.clientY; lastT=now;
+      start();
+    });
+    const release=(e)=>{
+      if(drag!==it) return;
+      it.held=false; drag=null;
+      it.el.classList.remove('grabbing');
+      start();
+    };
+    it.el.addEventListener('pointerup',release);
+    it.el.addEventListener('pointercancel',release);
+    it.el.addEventListener('click',(e)=>{ if(Math.abs(it.x)+Math.abs(it.y)>8) e.preventDefault(); });
+  });
 })();
