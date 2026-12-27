@@ -916,3 +916,6 @@ body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-
   .service{padding-left:4.7rem}
   .service h3{margin-left:-.6rem}
 }
+@media (max-width:1100px){
+  .about__stat{font-size:clamp(1.7rem,8.2vw,2.6rem)!important}
+}
