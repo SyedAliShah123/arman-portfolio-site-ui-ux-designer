@@ -903,3 +903,6 @@ body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-
 @media (max-width:1100px){
   .works__strip{touch-action:pan-x pan-y!important;overscroll-behavior-x:contain}
 }
+@media (max-width:1100px){
+  .footer__stickers .badge__label{white-space:normal!important;width:4.6rem;left:50%;transform:translateX(-50%);font-size:.58rem!important;line-height:1.15;text-align:center}
+}
