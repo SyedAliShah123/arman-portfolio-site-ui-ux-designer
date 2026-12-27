@@ -821,3 +821,12 @@ html,body{overflow-x:clip;max-width:100%}
 @media (max-width:1100px){
   .back-to-top-float{right:1rem;bottom:5.2rem;width:3.1rem;height:3.1rem}
 }
+
+/* Mobile Selected Works: simple card carousel, effect off */
+@media (max-width:1100px){
+  .works__strip{flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem 1.2rem 1.6rem;gap:14px!important;justify-content:flex-start!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .works__strip::-webkit-scrollbar{display:none}
+  .work-card{width:76vw!important;max-width:20rem;flex:0 0 auto!important;scroll-snap-align:center;transform:none!important;filter:none!important}
+  .work-card__img{width:100%!important;height:24rem}
+  .works__dot{display:none!important}
+}
