@@ -532,7 +532,16 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     dot.style.left = x + 'px';
     dot.style.top = y + 'px';
     dot.style.transform = 'translate(-50%,-50%)';
-    cards.forEach((c, i) => c.classList.toggle('on', p >= thresholds[i]));
+    cards.forEach((c) => {
+      const badge = c.querySelector('.service__badge');
+      if (!badge) return;
+      const br2 = badge.getBoundingClientRect();
+      const bx = br2.left - wr.left + br2.width / 2;
+      const by = br2.top - wr.top + br2.height / 2;
+      const near = Math.hypot(bx - x, by - y) < Math.max(140, ir.width * 0.11);
+      if (near) c.classList.add('on');
+      else if (p < 0.02) c.classList.remove('on');
+    });
   };
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
