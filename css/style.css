@@ -775,3 +775,29 @@ html,body{overflow-x:clip;max-width:100%}
 .work-card{width:calc((100% - 132px)/11)!important;margin:0!important;flex:1 1 0!important}
 .work-card__img{width:100%!important}
 @media (max-width:1100px){.work-card{width:calc(50% - 6px)!important;flex:none!important}}
+
+/* What I Do exact Figma positions (section top y5319) */
+.services__path{left:13.94rem;top:37.06rem;width:92.63rem;height:105.94rem}
+.services__end--start{left:47.31rem;top:36.13rem}
+.services__end--finish{left:16.88rem;top:135rem}
+.service--research{left:63.88rem;top:34.13rem}
+.service--research h3{left:20.75rem;top:-2.06rem}
+.service--research .service__badge{left:10.88rem;top:1.06rem}
+.service--research .service__pill{left:0;top:10.13rem}
+.service--research .service__pin{left:26.13rem;top:6.19rem}
+.service--journey{left:12.44rem;top:60.88rem}
+.service--journey h3{left:27.94rem;top:-6.5rem}
+.service--journey .service__badge{left:41.5rem;top:1.13rem}
+.service--journey .service__pill{left:0;top:5.25rem}
+.service--journey .service__pin{left:24.63rem;top:2.38rem}
+.service--interface{left:51rem;top:95.69rem}
+.service--interface h3{left:10.5rem;top:-3.56rem}
+.service--interface .service__badge{left:1.19rem;top:1.19rem}
+.service--interface .service__pill{left:6.69rem;top:8.44rem}
+.service--interface .service__pin{left:30.38rem;top:3.5rem}
+.service--systems{left:37.75rem;top:135.06rem}
+.service--systems h3{left:-11.25rem;top:-6.38rem}
+.service--systems .service__badge{left:1.13rem;top:1.19rem}
+.service--systems .service__pill{left:9.75rem;top:4rem}
+.service--systems .service__pin{left:10.5rem;top:-.81rem}
+.service__pill{width:30rem}
