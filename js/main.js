@@ -468,7 +468,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
       const dx=(rb.left+rb.width/2)-(ra.left+ra.width/2), dy=(rb.top+rb.height/2)-(ra.top+ra.height/2);
       const d=Math.hypot(dx,dy), min=(ra.width+rb.width)/2*0.62;
       if(d>0.1 && d<min){
-        const push=(min-d)/min*1.4;
+        const push=(min-d)/min*3.2;
         if(!a.held){a.vx-=dx/d*push;a.vy-=dy/d*push*0.5;}
         if(!b.held){b.vx+=dx/d*push;b.vy+=dy/d*push*0.5;}
       }
@@ -504,4 +504,37 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     it.el.addEventListener('pointercancel',release);
     it.el.addEventListener('click',(e)=>{ if(Math.abs(it.x)+Math.abs(it.y)>8) e.preventDefault(); });
   });
+})();
+
+/* What I Do: dot follows snake line on scroll, details reveal when dot reaches */
+(() => {
+  const wrap = document.querySelector('.services');
+  const img = document.querySelector('.services__path');
+  const dot = document.querySelector('.services__end--start');
+  const cards = [...document.querySelectorAll('.service')];
+  if (!wrap || !img || !dot) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 1496.49 1709.05');
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', 'M575.154 13.0012C575.154 13.0012 1221.34 -47.241 1289.15 214.002C1399.65 639.684 89.412 288.823 10.6535 721.502C-80.627 1222.97 1568.99 863 1486.49 1414C1440.03 1724.3 1163.71 1635.95 854.995 1692C583.766 1741.25 74.654 1593.5 74.654 1593.5');
+  svg.appendChild(path);
+  const len = path.getTotalLength();
+  const thresholds = [0.08, 0.36, 0.64, 0.9];
+  const update = () => {
+    const r = wrap.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.75 - r.top) / (r.height * 0.92)));
+    const pt = path.getPointAtLength(p * len);
+    const ir = img.getBoundingClientRect();
+    const wr = wrap.getBoundingClientRect();
+    const x = ir.left - wr.left + pt.x / 1496.49 * ir.width;
+    const y = ir.top - wr.top + pt.y / 1709.05 * ir.height;
+    dot.style.left = x + 'px';
+    dot.style.top = y + 'px';
+    dot.style.transform = 'translate(-50%,-50%)';
+    cards.forEach((c, i) => c.classList.toggle('on', p >= thresholds[i]));
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
 })();
