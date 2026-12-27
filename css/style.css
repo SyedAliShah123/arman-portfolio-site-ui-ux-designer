@@ -830,3 +830,11 @@ html,body{overflow-x:clip;max-width:100%}
   .work-card__img{width:100%!important;height:24rem}
   .works__dot{display:none!important}
 }
+@media (max-width:1100px){
+  .site-footer{overflow:hidden;padding-left:1.2rem;padding-right:1.2rem;box-sizing:border-box}
+  .footer__stickers{padding:0!important;gap:.8rem;justify-content:center;max-width:100%}
+  .footer__stickers .badge{width:7.5rem!important;height:7.5rem!important}
+  .footer__stickers .sticker{font-size:1.15rem;padding:.7rem 1.1rem;max-width:100%}
+  .footer__email{padding-left:0!important;padding-right:0!important}
+  .footer__bottom{flex-wrap:wrap;gap:.8rem}
+}
