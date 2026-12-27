@@ -801,3 +801,20 @@ html,body{overflow-x:clip;max-width:100%}
 .service--systems .service__pill{left:9.75rem;top:4rem}
 .service--systems .service__pin{left:10.5rem;top:-.81rem}
 .service__pill{width:30rem}
+
+/* Mobile What I Do: stacked visible cards */
+@media (max-width:1100px){
+  .expertise{background:var(--yellow);border-radius:2.5rem 2.5rem 0 0}
+  .expertise__shape{display:none}
+  .expertise__inner{height:auto;padding:3rem 1.4rem 4rem}
+  .expertise__title{position:static;font-size:4.2rem}
+  .expertise__intro{position:static;width:auto;font-size:1.35rem;margin:1rem 0 2.5rem}
+  .services{position:static;display:flex;flex-direction:column;gap:2.2rem}
+  .services__path,.services__end{display:none!important}
+  .service{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;padding-left:6.2rem;min-height:5.2rem}
+  .service h3{position:static!important;font-size:2.2rem;text-align:left!important}
+  .service__badge{left:0!important;top:0!important;width:5rem;height:5rem;box-shadow:0 0 0 .6rem rgba(255,248,224,.55)}
+  .service__badge img{width:2.4rem;height:2.4rem}
+  .service__pill{position:static!important;width:auto!important;margin-top:.9rem;margin-left:-6.2rem;font-size:1.05rem;padding:.9rem 1.2rem}
+  .service__pin{display:none}
+}
