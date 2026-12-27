@@ -906,3 +906,13 @@ body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-
 @media (max-width:1100px){
   .footer__stickers .badge__label{white-space:normal!important;width:4.6rem;left:50%;transform:translateX(-50%);font-size:.58rem!important;line-height:1.15;text-align:center}
 }
+
+/* Mobile audit fixes */
+@media (max-width:1100px){
+  .about__stat{font-size:2.6rem!important;white-space:nowrap}
+  .contact__title{font-size:3.6rem!important}
+  .footer__bottom nav{flex-wrap:wrap;gap:1rem 1.6rem}
+  .footer__email{font-size:clamp(1.2rem,6vw,2rem)!important;overflow-wrap:anywhere}
+  .service{padding-left:4.7rem}
+  .service h3{margin-left:-.6rem}
+}
