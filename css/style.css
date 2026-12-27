@@ -768,3 +768,10 @@ html,body{overflow-x:clip;max-width:100%}
 .back-to-top-float img{width:1.4rem;height:1.4rem}
 .service{opacity:0!important;visibility:hidden}
 .service.on{opacity:1!important;visibility:visible}
+
+/* Footer back-to-top removed; wave cards fill section with 12px gap */
+.site-footer .back-to-top{display:none!important}
+.works__strip{width:100%!important;max-width:100%!important;gap:12px!important;justify-content:center;padding:0 12px;box-sizing:border-box}
+.work-card{width:calc((100% - 132px)/11)!important;margin:0!important;flex:1 1 0!important}
+.work-card__img{width:100%!important}
+@media (max-width:1100px){.work-card{width:calc(50% - 6px)!important;flex:none!important}}
