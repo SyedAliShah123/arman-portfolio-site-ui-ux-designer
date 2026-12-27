@@ -547,3 +547,16 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   addEventListener('resize', update);
   update();
 })();
+
+/* Floating back to top visible from second section */
+(() => {
+  const a = document.createElement('a');
+  a.className = 'back-to-top-float';
+  a.href = '#top';
+  a.setAttribute('aria-label', 'Back to top');
+  a.innerHTML = '<img src="assets/arrow-up.svg" alt="">';
+  document.body.appendChild(a);
+  const update = () => a.classList.toggle('show', scrollY > innerHeight * 0.85);
+  addEventListener('scroll', update, { passive: true });
+  update();
+})();
