@@ -538,7 +538,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
       const br2 = badge.getBoundingClientRect();
       const bx = br2.left - wr.left + br2.width / 2;
       const by = br2.top - wr.top + br2.height / 2;
-      const near = Math.hypot(bx - x, by - y) < Math.max(140, ir.width * 0.11);
+      const near = Math.hypot(bx - x, by - y) < Math.max(70, ir.width * 0.055);
       if (near) c.classList.add('on');
       else if (p < 0.02) c.classList.remove('on');
     });
