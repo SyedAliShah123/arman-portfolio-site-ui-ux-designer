@@ -862,3 +862,16 @@ html,body{overflow-x:clip;max-width:100%}
   .site-header .logo{position:relative;z-index:95}
   body.menu-open{overflow:hidden}
 }
+
+/* Mobile fixes round 2 */
+@media (max-width:1100px){
+  .works__strip{touch-action:pan-x pan-y;cursor:grab}
+  .service{padding-left:5.4rem}
+  .service h3{font-size:1.85rem;word-break:break-word}
+  .service__pill{margin-left:-5.4rem}
+  .contact{padding-left:1.2rem!important;padding-right:1.2rem!important;box-sizing:border-box}
+  .contact-form{width:100%;box-sizing:border-box}
+  .footer__cols{padding-left:0!important;padding-right:0!important}
+  .footer__cols p{max-width:100%}
+  .footer__stickers .badge,.footer__stickers .sticker{transform:none!important;cursor:pointer;touch-action:auto}
+}
