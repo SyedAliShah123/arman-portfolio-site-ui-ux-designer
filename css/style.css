@@ -761,3 +761,8 @@ html,body{overflow-x:clip;max-width:100%}
 .services__end--start{z-index:6;box-shadow:0 0 0 .5rem rgba(249,193,8,.55)}
 .services__end--start{z-index:1!important}
 .service{z-index:3}
+
+/* Floating back-to-top from second section */
+.back-to-top-float{position:fixed;right:1.6rem;bottom:1.6rem;z-index:60;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(1rem);transition:.35s;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.back-to-top-float.show{opacity:1;pointer-events:auto;transform:none}
+.back-to-top-float img{width:1.4rem;height:1.4rem}
