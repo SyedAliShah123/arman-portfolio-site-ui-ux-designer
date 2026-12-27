@@ -112,11 +112,13 @@ if (navToggle && primaryNav) {
   navToggle.addEventListener('click', () => {
     const open = primaryNav.classList.toggle('is-open');
     navToggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
   });
   primaryNav.addEventListener('click', (e) => {
     if (e.target.closest('a')) {
       primaryNav.classList.remove('is-open');
       navToggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
     }
   });
 }
