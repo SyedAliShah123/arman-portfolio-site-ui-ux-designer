@@ -564,3 +564,13 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+/* Works carousel drag to scroll */
+(() => {
+  const strip = document.querySelector('.works__strip');
+  if (!strip) return;
+  let down=false,startX=0,startL=0;
+  strip.addEventListener('pointerdown',(e)=>{ if(innerWidth>1100) return; down=true; startX=e.clientX; startL=strip.scrollLeft; });
+  addEventListener('pointermove',(e)=>{ if(down) strip.scrollLeft = startL - (e.clientX-startX); });
+  addEventListener('pointerup',()=>down=false);
+})();
