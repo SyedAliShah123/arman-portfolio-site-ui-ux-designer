@@ -959,3 +959,4 @@ body{overflow-x:clip}
   .work-card__img img{width:26rem;max-width:none;height:100%;object-fit:cover}
   .work-card__name,.work-card__num{white-space:nowrap}
 }
+@media (min-width:1101px){.works__strip{position:relative}}
