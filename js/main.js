@@ -608,3 +608,28 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   addEventListener('resize', update);
   update();
 })();
+
+/* Selected Works scroll accordion until last portfolio */
+(() => {
+  const sec = document.querySelector('.works');
+  const strip = document.querySelector('.works__strip');
+  if (!sec || !strip) return;
+  const cards = [...strip.querySelectorAll('.work-card')];
+  let cur = 0;
+  const update = () => {
+    if (innerWidth <= 1100) return;
+    const r = sec.getBoundingClientRect();
+    const total = sec.offsetHeight - innerHeight;
+    const p = Math.max(0, Math.min(1, -r.top / total));
+    cur += (p - cur) * 0.12;
+    const focus = cur * (cards.length - 1);
+    cards.forEach((c, i) => {
+      const d = Math.abs(i - focus);
+      c.style.flexGrow = Math.max(0.04, 2.6 - d * 0.85);
+    });
+    if (Math.abs(p - cur) > 0.001) requestAnimationFrame(update);
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
