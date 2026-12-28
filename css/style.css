@@ -975,3 +975,4 @@ body{overflow-x:clip}
  .work-card__img{display:block;width:100%!important}
  .work-card__img img{display:block;width:100%!important;height:100%!important;object-fit:cover}
 }
+@media (min-width:1101px){.work-card{align-items:stretch!important}.work-card__num,.work-card__name,.work-card__dot{align-self:center}}
