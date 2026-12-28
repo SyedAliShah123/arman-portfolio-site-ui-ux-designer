@@ -618,10 +618,10 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   let dist=0;
   const measure=()=>{ if(innerWidth<=1100){sec.style.height='';strip.style.transform='';return;}
     dist=Math.max(strip.scrollWidth-innerWidth+innerWidth*0.1,0);
-    sec.style.height=(innerHeight+dist)+'px'; update(); };
+    sec.style.height=(innerHeight*1.6+dist)+'px'; update(); };
   const update=()=>{ if(innerWidth<=1100) return;
     const r=sec.getBoundingClientRect();
-    const p=Math.max(0,Math.min(1,-r.top/Math.max(dist,1)));
+    const p=Math.max(0,Math.min(1,(-r.top-innerHeight*0.6)/Math.max(dist,1)));
     strip.style.transform=`translate3d(${-p*dist}px,0,0)`;
     pin.style.position=(p>0&&p<1)?'fixed':'';
     pin.style.top=(p>0&&p<1)?'0':'';
