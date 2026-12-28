@@ -527,7 +527,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   const thresholds = [0.08, 0.36, 0.64, 0.9];
   const update = () => {
     const r = wrap.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (innerHeight * 0.32 - r.top) / (r.height * 0.85)));
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.05 - r.top) / (r.height * 0.8)));
     const pt = path.getPointAtLength(p * len);
     const ir = img.getBoundingClientRect();
     const wr = wrap.getBoundingClientRect();
@@ -600,7 +600,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   sec.prepend(d);
   const update = () => {
     const r = sec.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (innerHeight * 0.75 - r.top) / (innerHeight * 1.6)));
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (innerHeight * 1.05)));
     d.style.transform = `translate(-50%,-50%) scale(${0.012 + p * p * 3.2})`;
   };
   addEventListener('scroll', update, { passive: true });
