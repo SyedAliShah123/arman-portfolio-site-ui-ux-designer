@@ -536,6 +536,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     dot.style.left = x + 'px';
     dot.style.top = y + 'px';
     dot.style.transform = 'translate(-50%,-50%)';
+    dot.style.opacity = p > 0.01 ? '1' : '0';
     cards.forEach((c) => {
       const badge = c.querySelector('.service__badge');
       if (!badge) return;
