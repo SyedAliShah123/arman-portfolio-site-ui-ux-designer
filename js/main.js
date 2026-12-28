@@ -535,7 +535,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     const y = ir.top - wr.top + pt.y / 1709.05 * ir.height;
     dot.style.left = x + 'px';
     dot.style.top = y + 'px';
-    dot.style.transform = `translate(-50%,-50%) scale(${1 + p * 55})`;
+    dot.style.transform = 'translate(-50%,-50%)';
     cards.forEach((c) => {
       const badge = c.querySelector('.service__badge');
       if (!badge) return;
@@ -589,3 +589,21 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   nav.children[1].addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
 })();
 
+
+
+/* Yellow dot above What I Do grows to cover section */
+(() => {
+  const sec = document.querySelector('.expertise');
+  if (!sec) return;
+  const d = document.createElement('div');
+  d.className = 'expertise__grow-dot';
+  sec.prepend(d);
+  const update = () => {
+    const r = sec.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.9)));
+    d.style.transform = `translate(-50%,-50%) scale(${0.02 + p * 3.2})`;
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
