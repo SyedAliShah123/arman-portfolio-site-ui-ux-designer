@@ -944,3 +944,5 @@ body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-
 .work-card__img{height:26rem;object-fit:cover;border-radius:1rem}
 .expertise{background:transparent!important;border-radius:0!important}
 .expertise__shape{display:none!important}
+.expertise{overflow:visible!important}
+body{overflow-x:clip}
