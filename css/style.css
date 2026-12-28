@@ -977,3 +977,4 @@ body{overflow-x:clip}
 }
 @media (min-width:1101px){.work-card{align-items:stretch!important}.work-card__num,.work-card__name,.work-card__dot{align-self:center}}
 @media (min-width:1101px){.works__strip{box-sizing:border-box;width:100vw;max-width:100vw;overflow:hidden}}
+@media (min-width:1101px){.works{height:260vh}}
