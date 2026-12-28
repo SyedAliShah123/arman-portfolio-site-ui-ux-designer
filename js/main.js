@@ -620,7 +620,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     if (innerWidth <= 1100) return;
     const r = sec.getBoundingClientRect();
     const total = sec.offsetHeight - innerHeight;
-    const p = Math.max(0, Math.min(1, -r.top / total));
+    const p = Math.max(0, Math.min(1, (-r.top - innerHeight*0.35) / (total - innerHeight*0.7)));
     cur += (p - cur) * 0.12;
     const focus = cur * (cards.length - 1);
     strip.style.position = (p>0 && p<1) ? 'fixed' : '';
