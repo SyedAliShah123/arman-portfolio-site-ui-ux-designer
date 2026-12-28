@@ -229,7 +229,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
     const r = about.getBoundingClientRect();
     const vh = window.innerHeight;
     // 0 when About top reaches viewport bottom area, 1 near section end
-    target = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height * 1.85)));
+    target = Math.max(0, Math.min(1, (vh * 0.5 - r.top) / (r.height * 1.5)));
     start();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
