@@ -609,23 +609,20 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   update();
 })();
 
-/* Selected Works horizontal slide (Claude approach) */
+/* Selected Works horizontal slide pin */
 (() => {
   const sec=document.querySelector('.works'), strip=document.querySelector('.works__strip');
   if(!sec||!strip) return;
-  const cards=[...strip.querySelectorAll('.work-card')];
-  cards.forEach(c=>c.style.removeProperty('flex'));
+  const pin=document.createElement('div'); pin.className='works__pin';
+  [...sec.children].forEach(el=>pin.appendChild(el)); sec.appendChild(pin);
   let dist=0;
   const measure=()=>{ if(innerWidth<=1100){sec.style.height='';strip.style.transform='';return;}
-    dist=Math.max(strip.scrollWidth-innerWidth,0);
+    dist=Math.max(strip.scrollWidth-innerWidth+innerWidth*0.1,0);
     sec.style.height=(innerHeight+dist)+'px'; update(); };
   const update=()=>{ if(innerWidth<=1100) return;
     const r=sec.getBoundingClientRect();
     const p=Math.max(0,Math.min(1,-r.top/Math.max(dist,1)));
     strip.style.transform=`translate3d(${-p*dist}px,0,0)`;
-    strip.style.position=(p>0&&p<1)?'fixed':'';
-    strip.style.top=(p>0&&p<1)?'32vh':'';
-    strip.style.left=(p>0&&p<1)?'0':'';
   };
   addEventListener('scroll',update,{passive:true}); addEventListener('resize',measure); measure();
 })();
