@@ -623,6 +623,11 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     const p = Math.max(0, Math.min(1, -r.top / total));
     cur += (p - cur) * 0.12;
     const focus = cur * (cards.length - 1);
+    strip.style.position = (p>0 && p<1) ? 'fixed' : '';
+    strip.style.top = (p>0 && p<1) ? '24vh' : '';
+    strip.style.left = (p>0 && p<1) ? '0' : '';
+    strip.style.right = (p>0 && p<1) ? '0' : '';
+    strip.style.zIndex = '5';
     cards.forEach((c, i) => {
       const d = Math.abs(i - focus);
       c.style.flexGrow = Math.max(0.04, 2.6 - d * 0.85);
