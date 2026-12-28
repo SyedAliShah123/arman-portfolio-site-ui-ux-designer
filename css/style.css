@@ -988,3 +988,593 @@ body{overflow-x:clip}
  .works__pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
  .works__strip{transform:none}
 }
+
+    :root {
+      --bg: #000000;
+      --text: #f5f5f7;
+      --muted: rgba(255, 255, 255, 0.48);
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #00e5ff;
+      --card-width: clamp(240px, 50vh, 420px);
+      --card-height: clamp(320px, 56vh, 460px);
+      --edge-width: 1.5px;
+      --base-angle: 82deg;
+      --blade-gap: 14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+     .blade-scope *, .blade-scope *::before, .blade-scope *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    
+
+    /* Standalone Section Wrapper */
+    .perspective-section {
+      position: sticky;
+      top: 0;
+      touch-action: pan-y;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .perspective-section.dragging {
+      cursor: grabbing;
+    }
+
+    .perspective-section.detail-open {
+      cursor: default;
+    }
+
+    /* Subtle ambient tint behind active blade */
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      transition: background 650ms var(--ease-out);
+      z-index: 0;
+    }
+
+    /* Minimal Corner Controls (developer tweaks only) */
+    .tweaks-toggle {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 200ms ease, color 200ms ease;
+    }
+
+    .tweaks-toggle:hover,
+    .tweaks-toggle.active {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    .tweaks-panel {
+      position: absolute;
+      top: 60px;
+      right: 24px;
+      width: 268px;
+      background: rgba(12, 12, 14, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      z-index: 40;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 240ms var(--ease-out);
+    }
+
+    .tweaks-panel.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .panel-heading {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .control-group {
+      margin-bottom: 12px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .control-label strong {
+      color: #fff;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #fff;
+      cursor: pointer;
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 4px;
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 200ms ease;
+    }
+
+    .copy-btn:hover { opacity: 0.88; }
+
+    /* Minimal Top Label */
+    .section-kicker {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 15;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+      transition: opacity 350ms ease;
+    }
+
+    .perspective-section.detail-open .section-kicker {
+      opacity: 0;
+    }
+
+    /* 3D Perspective Stage */
+    .stage-3d {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: var(--card-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+    }
+
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    /* Individual 3D Blade Card */
+    .blade-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--card-width);
+      height: var(--card-height);
+      margin-left: calc(var(--card-width) / -2);
+      margin-top: calc(var(--card-height) / -2);
+      transform-style: preserve-3d;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      will-change: transform, opacity;
+      transition: opacity 450ms ease, filter 450ms ease;
+    }
+
+    /* Thin 1.5–2px glowing front spine/edge visible when rotated edge-on */
+    .blade-edge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: var(--edge-width);
+      transform: translateX(-50%) translateZ(1px);
+      border-radius: 1px;
+      box-shadow: 0 0 10px var(--blade-glow, rgba(255, 255, 255, 0.35));
+      pointer-events: none;
+      transition: opacity 350ms ease, width 250ms ease, box-shadow 300ms ease;
+    }
+
+    /* Actual 2D card face revealed as it rotates in perspective or is clicked */
+    .blade-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #0d0d10;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      backface-visibility: visible;
+      transition: box-shadow 450ms ease;
+    }
+
+    .blade-art {
+      position: absolute;
+      inset: 0;
+    }
+
+    .blade-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0.65;
+      mix-blend-mode: screen;
+    }
+
+    .blade-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(0, 0, 0, 0.08) 45%,
+        rgba(0, 0, 0, 0.78) 100%
+      );
+      pointer-events: none;
+    }
+
+    .blade-face-content {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      text-align: left;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .blade-num {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.68);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .blade-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .blade-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 3px;
+    }
+
+    /* Hover highlights the razor-thin edge clearly */
+    .blade-card:hover .blade-edge {
+      box-shadow: 0 0 22px var(--blade-glow, #fff), 0 0 6px #fff;
+    }
+
+    .blade-card:focus-visible .blade-face {
+      outline: 1.5px solid #fff;
+      outline-offset: 2px;
+    }
+
+    /* Micro label floated above the currently centered card */
+    .focus-caption {
+      position: absolute;
+      left: 50%;
+      top: calc(50% - var(--card-height) / 2 - 58px);
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 12;
+      pointer-events: none;
+      transition: opacity 350ms ease;
+    }
+
+    .focus-caption-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .focus-caption-sub {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .perspective-section.detail-open .focus-caption {
+      opacity: 0;
+    }
+
+    /* Bottom Subtle Scroll Progress Line */
+    .scroll-footer {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 350ms ease;
+    }
+
+    .perspective-section.detail-open .scroll-footer {
+      opacity: 0;
+    }
+
+    .progress-rail {
+      width: 110px;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    .progress-thumb {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      background: #fff;
+      border-radius: 999px;
+      will-change: transform;
+    }
+
+    /* When a Card Is Clicked — Detail Panel Slides In */
+    .detail-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 28px;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 420ms var(--ease-out);
+    }
+
+    .detail-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(190px, 270px) 1fr;
+      gap: 44px;
+      max-width: 780px;
+      width: 100%;
+      align-items: center;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 520ms var(--ease-out);
+    }
+
+    .detail-backdrop.open .detail-layout {
+      transform: translateY(0) scale(1);
+    }
+
+    .detail-preview-card {
+      position: relative;
+      aspect-ratio: 3 / 4.2;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0d0d10;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 50px var(--detail-glow, rgba(0, 229, 255, 0.35));
+    }
+
+    .detail-preview-art {
+      position: absolute;
+      inset: 0;
+    }
+
+    .detail-preview-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0.7;
+      mix-blend-mode: screen;
+    }
+
+    .detail-copy {
+      color: #fff;
+    }
+
+    .detail-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .detail-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .detail-subtitle {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 8px;
+    }
+
+    .detail-description {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 20px;
+      max-width: 420px;
+    }
+
+    .detail-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .spec-label {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .spec-value {
+      font-size: 13px;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 180ms ease;
+    }
+
+    .btn-light:hover { opacity: 0.88; }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 180ms ease;
+    }
+
+    .btn-outline:hover { border-color: #fff; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #fff;
+      color: #000;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms var(--ease-out);
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --card-width: 200px;
+        --card-height: 46vh;
+      }
+
+      .section-kicker {
+        left: 16px;
+        font-size: 10px;
+      }
+
+      .tweaks-toggle {
+        right: 16px;
+        top: 16px;
+      }
+
+      .tweaks-panel {
+        left: 16px;
+        right: 16px;
+        width: auto;
+      }
+
+      .detail-backdrop {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding: 56px 20px;
+      }
+
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .detail-preview-card {
+        max-width: 190px;
+        margin: 0 auto;
+      }
+    }
+    .stage-3d { perspective: none; }
+    .deck, .blade-card { transform-style: flat; }
+    .blade-card { transition: filter 450ms ease; padding: 0; }
+    .blade-edge { border-radius: 0; transition: none; }
+    .next-section { min-height: 100vh; display: grid; place-items: center; color: var(--muted); }
+  .works{height:auto!important}
+.works__blade{width:100%;height:100vh;border:0;display:block;background:#000}
