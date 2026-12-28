@@ -630,7 +630,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     strip.style.zIndex = '5';
     cards.forEach((c, i) => {
       const d = Math.abs(i - focus);
-      c.style.flexGrow = Math.max(0.04, 2.6 - d * 0.85);
+      c.style.setProperty('flex', Math.max(0.04, 2.6 - d * 0.85) + ' 1 0', 'important');
     });
     if (Math.abs(p - cur) > 0.001) requestAnimationFrame(update);
   };
