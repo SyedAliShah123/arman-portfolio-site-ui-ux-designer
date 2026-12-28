@@ -628,7 +628,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     strip.style.left = (p>0 && p<1) ? '0' : '';
     strip.style.right = (p>0 && p<1) ? '0' : '';
     strip.style.zIndex = '5';
-    const weights = cards.map((c, i) => Math.exp(-Math.abs(i - focus) * 1.15) + 0.015);
+    const weights = cards.map((c, i) => Math.exp(-Math.abs(i - focus) * 2.4) + 0.008);
     const sum = weights.reduce((a, b) => a + b, 0);
     cards.forEach((c, i) => {
       const w = weights[i] / sum * 96;
