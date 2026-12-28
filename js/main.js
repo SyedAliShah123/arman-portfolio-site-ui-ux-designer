@@ -628,9 +628,11 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     strip.style.left = (p>0 && p<1) ? '0' : '';
     strip.style.right = (p>0 && p<1) ? '0' : '';
     strip.style.zIndex = '5';
+    const weights = cards.map((c, i) => Math.exp(-Math.abs(i - focus) * 1.15) + 0.015);
+    const sum = weights.reduce((a, b) => a + b, 0);
     cards.forEach((c, i) => {
-      const d = Math.abs(i - focus);
-      const w = Math.max(0.6, 34 - d * 9); c.style.setProperty('flex', '0 0 ' + w + '%', 'important'); c.style.opacity = d > 4 ? '0.25' : '1';
+      const w = weights[i] / sum * 96;
+      c.style.setProperty('flex', '0 0 ' + w + '%', 'important');
     });
     if (Math.abs(p - cur) > 0.001) requestAnimationFrame(update);
   };
