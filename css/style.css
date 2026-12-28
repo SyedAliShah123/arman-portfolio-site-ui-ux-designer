@@ -946,3 +946,5 @@ body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-
 .expertise__shape{display:none!important}
 .expertise{overflow:visible!important}
 body{overflow-x:clip}
+.expertise{overflow:hidden!important}
+.expertise__grow-dot{top:0}
