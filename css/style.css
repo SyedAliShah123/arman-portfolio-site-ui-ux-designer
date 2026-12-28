@@ -984,3 +984,7 @@ body{overflow-x:clip}
  .work-card{flex:0 0 auto!important;width:min(32vw,440px)!important}
  .work-card__img{height:26rem!important}
 }
+@media (min-width:1101px){
+ .works__pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+ .works__strip{transform:none}
+}
