@@ -623,6 +623,11 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
     const r=sec.getBoundingClientRect();
     const p=Math.max(0,Math.min(1,-r.top/Math.max(dist,1)));
     strip.style.transform=`translate3d(${-p*dist}px,0,0)`;
+    pin.style.position=(p>0&&p<1)?'fixed':'';
+    pin.style.top=(p>0&&p<1)?'0':'';
+    pin.style.left=(p>0&&p<1)?'0':'';
+    pin.style.right=(p>0&&p<1)?'0':'';
+    pin.style.zIndex='4';
   };
   addEventListener('scroll',update,{passive:true}); addEventListener('resize',measure); measure();
 })();
