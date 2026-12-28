@@ -609,34 +609,23 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   update();
 })();
 
-/* Selected Works scroll accordion until last portfolio */
+/* Selected Works horizontal slide (Claude approach) */
 (() => {
-  const sec = document.querySelector('.works');
-  const strip = document.querySelector('.works__strip');
-  if (!sec || !strip) return;
-  const cards = [...strip.querySelectorAll('.work-card')];
-  let cur = 0;
-  const update = () => {
-    if (innerWidth <= 1100) return;
-    const r = sec.getBoundingClientRect();
-    const total = sec.offsetHeight - innerHeight;
-    const p = Math.max(0, Math.min(1, (-r.top - innerHeight*0.35) / (total - innerHeight*0.7)));
-    cur += (p - cur) * 0.12;
-    const focus = cur * (cards.length - 1);
-    strip.style.position = (p>0 && p<1) ? 'fixed' : '';
-    strip.style.top = (p>0 && p<1) ? '24vh' : '';
-    strip.style.left = (p>0 && p<1) ? '0' : '';
-    strip.style.right = (p>0 && p<1) ? '0' : '';
-    strip.style.zIndex = '5';
-    const weights = cards.map((c, i) => Math.exp(-Math.abs(i - focus) * 2.4) + 0.008);
-    const sum = weights.reduce((a, b) => a + b, 0);
-    cards.forEach((c, i) => {
-      const w = weights[i] / sum * 96;
-      c.style.setProperty('flex', '0 0 ' + w + '%', 'important');
-    });
-    if (Math.abs(p - cur) > 0.001) requestAnimationFrame(update);
+  const sec=document.querySelector('.works'), strip=document.querySelector('.works__strip');
+  if(!sec||!strip) return;
+  const cards=[...strip.querySelectorAll('.work-card')];
+  cards.forEach(c=>c.style.removeProperty('flex'));
+  let dist=0;
+  const measure=()=>{ if(innerWidth<=1100){sec.style.height='';strip.style.transform='';return;}
+    dist=Math.max(strip.scrollWidth-innerWidth,0);
+    sec.style.height=(innerHeight+dist)+'px'; update(); };
+  const update=()=>{ if(innerWidth<=1100) return;
+    const r=sec.getBoundingClientRect();
+    const p=Math.max(0,Math.min(1,-r.top/Math.max(dist,1)));
+    strip.style.transform=`translate3d(${-p*dist}px,0,0)`;
+    strip.style.position=(p>0&&p<1)?'fixed':'';
+    strip.style.top=(p>0&&p<1)?'32vh':'';
+    strip.style.left=(p>0&&p<1)?'0':'';
   };
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  update();
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',measure); measure();
 })();
