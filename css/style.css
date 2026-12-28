@@ -960,3 +960,8 @@ body{overflow-x:clip}
   .work-card__name,.work-card__num{white-space:nowrap}
 }
 @media (min-width:1101px){.works__strip{position:relative}}
+@media (min-width:1101px){
+  .works__strip{gap:10px!important;justify-content:center}
+  .work-card{transition:none}
+  .work-card__img{height:34rem!important}
+}
