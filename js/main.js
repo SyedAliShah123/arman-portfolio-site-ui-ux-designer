@@ -600,7 +600,7 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   sec.prepend(d);
   const update = () => {
     const r = sec.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (innerHeight * 1.05)));
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (innerHeight * 1.45)));
     d.style.transform = `translate(-50%,-50%) scale(${0.012 + p * p * 3.2})`;
   };
   addEventListener('scroll', update, { passive: true });
