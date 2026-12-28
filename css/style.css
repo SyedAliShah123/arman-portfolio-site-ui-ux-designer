@@ -949,3 +949,13 @@ body{overflow-x:clip}
 .expertise{overflow:hidden!important}
 .expertise__grow-dot{top:0}
 .services__end--finish{display:none!important}
+
+/* Selected Works scroll accordion (Pinterest inspiration) */
+@media (min-width:1101px){
+  .works{height:360vh}
+  .works__strip{position:sticky;top:24vh;flex-wrap:nowrap!important;overflow:visible;gap:6px!important;padding:0 2rem;will-change:transform}
+  .work-card{flex:1 1 0!important;width:auto!important;min-width:6px;overflow:hidden}
+  .work-card__img{height:30rem!important;border-radius:0}
+  .work-card__img img{width:26rem;max-width:none;height:100%;object-fit:cover}
+  .work-card__name,.work-card__num{white-space:nowrap}
+}
