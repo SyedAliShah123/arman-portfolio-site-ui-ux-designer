@@ -938,3 +938,7 @@ body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-
 }
 .expertise{overflow:hidden}
 .services__end--start{border-radius:50%;background:#161616;will-change:transform}
+.expertise{position:relative}
+.expertise__grow-dot{position:absolute;left:50%;top:0;width:120vmax;height:120vmax;border-radius:50%;background:var(--yellow);z-index:0;pointer-events:none;will-change:transform}
+.expertise__inner{position:relative;z-index:2}
+.work-card__img{height:26rem;object-fit:cover;border-radius:1rem}
