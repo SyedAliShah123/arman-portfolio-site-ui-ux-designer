@@ -969,3 +969,4 @@ body{overflow-x:clip}
   .work-card{transform:none!important;filter:none!important}
   .works__curtain,.works__lightning{display:none!important}
 }
+@media (min-width:1101px){.work-card__img img{width:100%!important}.works{height:300vh}}
