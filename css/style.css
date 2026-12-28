@@ -924,3 +924,17 @@ body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-
   .service{padding-left:5.1rem}
   .service__pill{margin-left:-5.1rem}
 }
+
+/* Selected Works: simple cards, curtain effect removed */
+.works__strip{flex-wrap:wrap!important;justify-content:center!important;gap:14px!important;padding:1rem}
+.work-card{width:calc((100% - 70px)/6)!important;flex:none!important;transform:none!important;filter:none!important}
+.work-card__img{width:100%!important}
+.works__dot{display:none!important}
+.works__nav{display:none!important}
+@media (max-width:1100px){
+  .works__strip{flex-wrap:nowrap!important;justify-content:flex-start!important}
+  .work-card{width:76vw!important}
+  .works__nav{display:flex!important}
+}
+.expertise{overflow:hidden}
+.services__end--start{border-radius:50%;background:#161616;will-change:transform}
