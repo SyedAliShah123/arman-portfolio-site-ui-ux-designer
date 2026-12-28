@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Perspective Blade Cards — Scroll Section</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #f5f5f7;
+      --muted: rgba(255, 255, 255, 0.48);
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #00e5ff;
+      --card-width: clamp(240px, 50vh, 420px);
+      --card-height: clamp(320px, 56vh, 460px);
+      --edge-width: 1.5px;
+      --base-angle: 82deg;
+      --blade-gap: 14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Standalone Section Wrapper */
+    .perspective-section {
+      position: sticky;
+      top: 0;
+      touch-action: pan-y;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .perspective-section.dragging {
+      cursor: grabbing;
+    }
+
+    .perspective-section.detail-open {
+      cursor: default;
+    }
+
+    /* Subtle ambient tint behind active blade */
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      transition: background 650ms var(--ease-out);
+      z-index: 0;
+    }
+
+    /* Minimal Corner Controls (developer tweaks only) */
+    .tweaks-toggle {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 200ms ease, color 200ms ease;
+    }
+
+    .tweaks-toggle:hover,
+    .tweaks-toggle.active {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    .tweaks-panel {
+      position: absolute;
+      top: 60px;
+      right: 24px;
+      width: 268px;
+      background: rgba(12, 12, 14, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      z-index: 40;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 240ms var(--ease-out);
+    }
+
+    .tweaks-panel.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .panel-heading {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .control-group {
+      margin-bottom: 12px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .control-label strong {
+      color: #fff;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #fff;
+      cursor: pointer;
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 4px;
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 200ms ease;
+    }
+
+    .copy-btn:hover { opacity: 0.88; }
+
+    /* Minimal Top Label */
+    .section-kicker {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 15;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+      transition: opacity 350ms ease;
+    }
+
+    .perspective-section.detail-open .section-kicker {
+      opacity: 0;
+    }
+
+    /* 3D Perspective Stage */
+    .stage-3d {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: var(--card-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+    }
+
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    /* Individual 3D Blade Card */
+    .blade-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--card-width);
+      height: var(--card-height);
+      margin-left: calc(var(--card-width) / -2);
+      margin-top: calc(var(--card-height) / -2);
+      transform-style: preserve-3d;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      will-change: transform, opacity;
+      transition: opacity 450ms ease, filter 450ms ease;
+    }
+
+    /* Thin 1.5–2px glowing front spine/edge visible when rotated edge-on */
+    .blade-edge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: var(--edge-width);
+      transform: translateX(-50%) translateZ(1px);
+      border-radius: 1px;
+      box-shadow: 0 0 10px var(--blade-glow, rgba(255, 255, 255, 0.35));
+      pointer-events: none;
+      transition: opacity 350ms ease, width 250ms ease, box-shadow 300ms ease;
+    }
+
+    /* Actual 2D card face revealed as it rotates in perspective or is clicked */
+    .blade-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #0d0d10;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      backface-visibility: visible;
+      transition: box-shadow 450ms ease;
+    }
+
+    .blade-art {
+      position: absolute;
+      inset: 0;
+    }
+
+    .blade-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0.65;
+      mix-blend-mode: screen;
+    }
+
+    .blade-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(0, 0, 0, 0.08) 45%,
+        rgba(0, 0, 0, 0.78) 100%
+      );
+      pointer-events: none;
+    }
+
+    .blade-face-content {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      text-align: left;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .blade-num {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.68);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .blade-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .blade-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 3px;
+    }
+
+    /* Hover highlights the razor-thin edge clearly */
+    .blade-card:hover .blade-edge {
+      box-shadow: 0 0 22px var(--blade-glow, #fff), 0 0 6px #fff;
+    }
+
+    .blade-card:focus-visible .blade-face {
+      outline: 1.5px solid #fff;
+      outline-offset: 2px;
+    }
+
+    /* Micro label floated above the currently centered card */
+    .focus-caption {
+      position: absolute;
+      left: 50%;
+      top: calc(50% - var(--card-height) / 2 - 58px);
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 12;
+      pointer-events: none;
+      transition: opacity 350ms ease;
+    }
+
+    .focus-caption-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .focus-caption-sub {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .perspective-section.detail-open .focus-caption {
+      opacity: 0;
+    }
+
+    /* Bottom Subtle Scroll Progress Line */
+    .scroll-footer {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 350ms ease;
+    }
+
+    .perspective-section.detail-open .scroll-footer {
+      opacity: 0;
+    }
+
+    .progress-rail {
+      width: 110px;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    .progress-thumb {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      background: #fff;
+      border-radius: 999px;
+      will-change: transform;
+    }
+
+    /* When a Card Is Clicked — Detail Panel Slides In */
+    .detail-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 28px;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 420ms var(--ease-out);
+    }
+
+    .detail-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(190px, 270px) 1fr;
+      gap: 44px;
+      max-width: 780px;
+      width: 100%;
+      align-items: center;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 520ms var(--ease-out);
+    }
+
+    .detail-backdrop.open .detail-layout {
+      transform: translateY(0) scale(1);
+    }
+
+    .detail-preview-card {
+      position: relative;
+      aspect-ratio: 3 / 4.2;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0d0d10;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 50px var(--detail-glow, rgba(0, 229, 255, 0.35));
+    }
+
+    .detail-preview-art {
+      position: absolute;
+      inset: 0;
+    }
+
+    .detail-preview-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0.7;
+      mix-blend-mode: screen;
+    }
+
+    .detail-copy {
+      color: #fff;
+    }
+
+    .detail-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .detail-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .detail-subtitle {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 8px;
+    }
+
+    .detail-description {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 20px;
+      max-width: 420px;
+    }
+
+    .detail-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .spec-label {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .spec-value {
+      font-size: 13px;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 180ms ease;
+    }
+
+    .btn-light:hover { opacity: 0.88; }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 180ms ease;
+    }
+
+    .btn-outline:hover { border-color: #fff; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #fff;
+      color: #000;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms var(--ease-out);
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --card-width: 200px;
+        --card-height: 46vh;
+      }
+
+      .section-kicker {
+        left: 16px;
+        font-size: 10px;
+      }
+
+      .tweaks-toggle {
+        right: 16px;
+        top: 16px;
+      }
+
+      .tweaks-panel {
+        left: 16px;
+        right: 16px;
+        width: auto;
+      }
+
+      .detail-backdrop {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding: 56px 20px;
+      }
+
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .detail-preview-card {
+        max-width: 190px;
+        margin: 0 auto;
+      }
+    }
+    .stage-3d { perspective: none; }
+    .deck, .blade-card { transform-style: flat; }
+    .blade-card { transition: filter 450ms ease; padding: 0; }
+    .blade-edge { border-radius: 0; transition: none; }
+    .next-section { min-height: 100vh; display: grid; place-items: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="works">
+  <section class="perspective-section" id="section" aria-label="3D Perspective Blade Card Gallery">
+    <div class="ambient-glow" id="ambientGlow"></div>
+
+    <div class="section-kicker">Scroll to slide • Click any thin blade</div>
+
+    <button class="tweaks-toggle" id="tweaksToggle" type="button">Tweaks</button>
+
+    <aside class="tweaks-panel" id="tweaksPanel" aria-label="Blade perspective settings">
+      <div class="panel-heading">Perspective Settings</div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Perspective (lower is stronger)</span>
+          <strong id="angleVal">800px</strong>
+        </div>
+        <input type="range" id="angleSlider" min="500" max="1600" value="800" step="50" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Edge Thickness</span>
+          <strong id="edgeVal">1.5px</strong>
+        </div>
+        <input type="range" id="edgeSlider" min="1" max="3" value="1.5" step="0.5" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Blade Spacing</span>
+          <strong id="spacingVal">130px</strong>
+        </div>
+        <input type="range" id="spacingSlider" min="90" max="190" value="130" step="1" />
+      </div>
+
+      <button class="copy-btn" id="copyBtn" type="button">Copy Core 3D Logic</button>
+    </aside>
+
+    <!-- Focused card micro caption -->
+    <div class="focus-caption" id="focusCaption">
+      <div class="focus-caption-title" id="focusTitle">The New Now</div>
+      <div class="focus-caption-sub" id="focusSub">01 / 24 • Click to open</div>
+    </div>
+
+    <!-- 3D Perspective Stage -->
+    <div class="stage-3d">
+      <div class="deck" id="deck"></div>
+    </div>
+
+    <!-- Subtle Bottom Scroll Indicator -->
+    <div class="scroll-footer">
+      <span id="counterLabel">01 / 24</span>
+      <div class="progress-rail">
+        <div class="progress-thumb" id="progressThumb"></div>
+      </div>
+      <span>Scroll / Drag</span>
+    </div>
+
+    <!-- Clicked Card Details View -->
+    <div class="detail-backdrop" id="detailBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="detail-layout">
+        <div class="detail-preview-card" id="detailPreviewCard">
+          <div class="detail-preview-art" id="detailPreviewArt"></div>
+          <div class="blade-shade"></div>
+        </div>
+
+        <div class="detail-copy">
+          <div class="detail-eyebrow" id="detailEyebrow">Case Study • 01</div>
+          <h2 class="detail-title" id="detailTitle">Card Title</h2>
+          <p class="detail-subtitle" id="detailSubtitle">Subtitle</p>
+          <p class="detail-description" id="detailDescription"></p>
+
+          <div class="detail-specs">
+            <div>
+              <div class="spec-label">Category</div>
+              <div class="spec-value" id="detailCategory">Editorial</div>
+            </div>
+            <div>
+              <div class="spec-label">Year</div>
+              <div class="spec-value" id="detailYear">2026</div>
+            </div>
+            <div>
+              <div class="spec-label">Index</div>
+              <div class="spec-value" id="detailIndex">#01</div>
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn-light" id="detailCloseBtn" type="button">← Back to Blades</button>
+            <button class="btn-outline" id="detailNextBtn" type="button">Next Card →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  <section class="next-section">Next section</section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CARDS = [
+      { title: "Man About Town", sub: "Identity & Motion", category: "Branding", year: "2025", desc: "Minimalist visual system paired with razor-sharp vertical layouts and high-contrast editorial typography.", edge: "#00e5ff", bg: "linear-gradient(165deg, #06283d 0%, #00b4d8 52%, #001427 100%)", pattern: "rings" },
+      { title: "Crimson Study", sub: "Art Direction", category: "Print & Web", year: "2025", desc: "Layered crimson gradients and tactile dark-room grain built for an exhibition landing page.", edge: "#ff3366", bg: "linear-gradient(170deg, #ff0844 0%, #700222 55%, #160008 100%)", pattern: "bars" },
+      { title: "Solar Drift", sub: "Interactive Archive", category: "Web Design", year: "2026", desc: "A chronological archive that rotates razor-thin year markers into full-screen case studies on click.", edge: "#ffb703", bg: "linear-gradient(155deg, #f77f00 0%, #fcbf49 48%, #241300 100%)", pattern: "waves" },
+      { title: "Ultraviolet", sub: "Spatial Prototype", category: "3D UI", year: "2025", desc: "Exploring depth-sorted card spines using pure CSS perspective and smooth requestAnimationFrame easing.", edge: "#d500f9", bg: "linear-gradient(160deg, #7b2cbf 0%, #e0aaff 50%, #10002b 100%)", pattern: "grid" },
+      { title: "Cobalt Signal", sub: "Design System", category: "Product", year: "2026", desc: "Modular dark-mode primitives calibrated for crisp contrast across ultra-wide and mobile viewports.", edge: "#3a86ff", bg: "linear-gradient(170deg, #023e8a 0%, #3a86ff 55%, #03045e 100%)", pattern: "bars" },
+      { title: "Velvet Haze", sub: "Editorial Series", category: "Photography", year: "2024", desc: "Soft atmospheric gradients framing minimalist portrait essays in a continuous horizontal deck.", edge: "#ff758f", bg: "linear-gradient(165deg, #654ea3 0%, #eaafc8 55%, #1f142e 100%)", pattern: "rings" },
+      { title: "Emerald Grid", sub: "Architecture Portal", category: "Web App", year: "2025", desc: "Thin blueprint-inspired blades that fan open to expose floor plans, specs, and project notes.", edge: "#06d6a0", bg: "linear-gradient(168deg, #0f766e 0%, #34d399 48%, #041d19 100%)", pattern: "grid" },
+      { title: "Monochrome 08", sub: "Type Specimen", category: "Typography", year: "2026", desc: "Variable font weight studies presented inside a serene edge-on gallery with zero UI clutter.", edge: "#e5e5e5", bg: "linear-gradient(165deg, #4b5563 0%, #1f2937 52%, #030712 100%)", pattern: "bars" },
+      { title: "Amber Echo", sub: "Campaign Microsite", category: "Direction", year: "2025", desc: "Warm tungsten tones cutting cleanly through pure black canvas space with subtle glow falloff.", edge: "#fb8500", bg: "linear-gradient(160deg, #dc2f02 0%, #faa307 52%, #1d0900 100%)", pattern: "waves" },
+      { title: "Glacier Line", sub: "Visual Research", category: "Editorial", year: "2026", desc: "High-key icy cyan edges designed to draw the eye smoothly along the scrolling 3D horizon.", edge: "#48cae4", bg: "linear-gradient(170deg, #0077b6 0%, #90e0ef 50%, #02111b 100%)", pattern: "rings" },
+      { title: "The New Now", sub: "Flagship Concept", category: "Featured", year: "2026", desc: "Our centerpiece perspective card: a razor-thin cyan blade that unfolds into a full detail view on click.", edge: "#00f2fe", bg: "linear-gradient(175deg, #00f2fe 0%, #007d8a 42%, #020c12 100%)", pattern: "waves" },
+      { title: "Neon Pulse", sub: "Nightlife Guide", category: "Culture", year: "2025", desc: "Electric magenta accents balanced against pure OLED black for crisp nighttime readability.", edge: "#f72585", bg: "linear-gradient(165deg, #b5179e 0%, #f72585 52%, #17001a 100%)", pattern: "grid" },
+      { title: "Slate Horizon", sub: "Portfolio Deck", category: "Product", year: "2024", desc: "Restrained cool-blue geometry that puts typography and imagery first inside a compact scroll band.", edge: "#60a5fa", bg: "linear-gradient(165deg, #1e3a8a 0%, #60a5fa 50%, #0b1120 100%)", pattern: "bars" },
+      { title: "Copper Frame", sub: "Industrial Study", category: "3D UI", year: "2025", desc: "Metallic amber reflections modeled with soft directional gradients and zero heavy WebGL shaders.", edge: "#f4a261", bg: "linear-gradient(160deg, #9c4221 0%, #f4a261 52%, #1b0b04 100%)", pattern: "rings" },
+      { title: "Acid Mint", sub: "Launch Teaser", category: "Motion", year: "2026", desc: "High-energy lime blades spaced tightly to create rhythmic vertical moiré while scrolling fast.", edge: "#a3e635", bg: "linear-gradient(168deg, #3f6212 0%, #a3e635 48%, #0c1403 100%)", pattern: "grid" },
+      { title: "Indigo Shift", sub: "Editorial Index", category: "Web Design", year: "2025", desc: "Smooth perspective rotation transitions that keep focus tightly locked on the active vertical slice.", edge: "#818cf8", bg: "linear-gradient(165deg, #312e81 0%, #818cf8 52%, #09081c 100%)", pattern: "waves" },
+      { title: "Coral Drift", sub: "Digital Lookbook", category: "Fashion", year: "2025", desc: "Tailored for seasonal lookbooks where each item stands as a slim color-coded spine until opened.", edge: "#fb7185", bg: "linear-gradient(170deg, #be123c 0%, #fb7185 52%, #1a0308 100%)", pattern: "rings" },
+      { title: "Signal Zero", sub: "Hardware Launch", category: "Product", year: "2026", desc: "Minimalist technical specs revealed cleanly once a visitor clicks an edge-on product blade.", edge: "#22d3ee", bg: "linear-gradient(165deg, #0e7490 0%, #22d3ee 50%, #031318 100%)", pattern: "bars" },
+      { title: "Orchid Dust", sub: "Visual Essay", category: "Art", year: "2024", desc: "Subtle violet luminosity with softened top edges for calm, gallery-grade browsing.", edge: "#c084fc", bg: "linear-gradient(165deg, #581c87 0%, #c084fc 52%, #12041f 100%)", pattern: "waves" },
+      { title: "Rust & Ash", sub: "Material Library", category: "Archive", year: "2025", desc: "Rich terracotta and charcoal palettes indexed as thin horizontal-scroll sample plates.", edge: "#ea580c", bg: "linear-gradient(165deg, #9a3412 0%, #fb923c 50%, #1c0802 100%)", pattern: "grid" },
+      { title: "Ice Circuit", sub: "Frontend Lab", category: "Code", year: "2026", desc: "GPU-friendly transform3d math with zero dependencies, ready for WordPress, Webflow, or vanilla HTML.", edge: "#38bdf8", bg: "linear-gradient(165deg, #075985 0%, #38bdf8 50%, #020e17 100%)", pattern: "bars" },
+      { title: "Gold Leaf", sub: "Collector Edition", category: "Branding", year: "2026", desc: "Luminous metallic accents crafted for high-impact hero sections and featured project carousels.", edge: "#facc15", bg: "linear-gradient(165deg, #854d0e 0%, #facc15 52%, #171002 100%)", pattern: "rings" },
+      { title: "Deep Sea", sub: "Soundscape Index", category: "Interactive", year: "2025", desc: "Slow teal depth layers designed to feel calm, tactile, and responsive to gentle trackpad flicks.", edge: "#2dd4bf", bg: "linear-gradient(165deg, #115e59 0%, #2dd4bf 50%, #041615 100%)", pattern: "waves" },
+      { title: "Final Frame", sub: "Closing Showcase", category: "Featured", year: "2026", desc: "A balanced crimson-magenta bookend closing the 24-card 3D perspective deck.", edge: "#f43f5e", bg: "linear-gradient(165deg, #881337 0%, #f43f5e 52%, #170208 100%)", pattern: "grid" }
+    ];
+
+    const PATTERN_SVGS = {
+      rings: `<svg viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice"><circle cx="120" cy="145" r="54" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/><circle cx="120" cy="145" r="88" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/><circle cx="120" cy="310" r="64" fill="rgba(255,255,255,0.06)"/></svg>`,
+      bars: `<svg viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice"><rect x="34" y="40" width="10" height="340" fill="rgba(255,255,255,0.16)"/><rect x="68" y="90" width="5" height="240" fill="rgba(255,255,255,0.3)"/><rect x="108" y="20" width="22" height="380" fill="rgba(255,255,255,0.12)"/><rect x="164" y="100" width="7" height="210" fill="rgba(255,255,255,0.25)"/><rect x="196" y="60" width="12" height="300" fill="rgba(255,255,255,0.15)"/></svg>`,
+      waves: `<svg viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice"><path d="M-20 90 Q120 10 260 90" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/><path d="M-20 175 Q120 95 260 175" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/><path d="M-20 260 Q120 180 260 260" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/></svg>`,
+      grid: `<svg viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice"><line x1="0" y1="84" x2="240" y2="84" stroke="rgba(255,255,255,0.2)"/><line x1="0" y1="168" x2="240" y2="168" stroke="rgba(255,255,255,0.2)"/><line x1="0" y1="252" x2="240" y2="252" stroke="rgba(255,255,255,0.2)"/><line x1="0" y1="336" x2="240" y2="336" stroke="rgba(255,255,255,0.2)"/><line x1="80" y1="0" x2="80" y2="420" stroke="rgba(255,255,255,0.14)"/><line x1="160" y1="0" x2="160" y2="420" stroke="rgba(255,255,255,0.14)"/></svg>`
+    };
+
+    const section = document.getElementById("section");
+    const deck = document.getElementById("deck");
+    const ambientGlow = document.getElementById("ambientGlow");
+    const focusTitle = document.getElementById("focusTitle");
+    const focusSub = document.getElementById("focusSub");
+    const counterLabel = document.getElementById("counterLabel");
+    const progressThumb = document.getElementById("progressThumb");
+
+    const detailBackdrop = document.getElementById("detailBackdrop");
+    const detailPreviewCard = document.getElementById("detailPreviewCard");
+    const detailPreviewArt = document.getElementById("detailPreviewArt");
+    const detailEyebrow = document.getElementById("detailEyebrow");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailSubtitle = document.getElementById("detailSubtitle");
+    const detailDescription = document.getElementById("detailDescription");
+    const detailCategory = document.getElementById("detailCategory");
+    const detailYear = document.getElementById("detailYear");
+    const detailIndex = document.getElementById("detailIndex");
+    const detailCloseBtn = document.getElementById("detailCloseBtn");
+    const detailNextBtn = document.getElementById("detailNextBtn");
+
+    const tweaksToggle = document.getElementById("tweaksToggle");
+    const tweaksPanel = document.getElementById("tweaksPanel");
+    const angleSlider = document.getElementById("angleSlider");
+    const angleVal = document.getElementById("angleVal");
+    const edgeSlider = document.getElementById("edgeSlider");
+    const edgeVal = document.getElementById("edgeVal");
+    const spacingSlider = document.getElementById("spacingSlider");
+    const spacingVal = document.getElementById("spacingVal");
+    const copyBtn = document.getElementById("copyBtn");
+    const toast = document.getElementById("toast");
+
+    // Configurable physics
+    let depth = 800;
+    let edgeW = 1.5;   // degrees (nearly edge-on => razor-thin ~2px blades)
+    let bladeSpacing = 130; // px between blades (extra gap opens around focus)
+    let scrollTarget = 0; // Start near "The New Now"
+    let scrollCurrent = 0;
+    let start = 0, end = 0;
+    const works = document.getElementById("works");
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+    let activeDetailIdx = null;
+
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragLastX = 0;
+    let dragMoved = false;
+    let lastFocused = -1;
+    let rafId = null;
+    let toastTimer = null;
+
+    const cardEls = [];
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function buildDeck() {
+      deck.innerHTML = CARDS.map((card, i) => `
+        <button
+          type="button"
+          class="blade-card"
+          data-index="${i}"
+          style="--blade-glow: ${card.edge};"
+          aria-label="Open ${card.title}"
+        >
+          <span class="blade-face">
+            <span class="blade-art" style="background: ${card.bg};">
+              ${PATTERN_SVGS[card.pattern]}
+            </span>
+            <span class="blade-shade"></span>
+            <span class="blade-face-content">
+              <div class="blade-num">${String(i + 1).padStart(2, "0")}</div>
+              <div class="blade-title">${card.title}</div>
+              <div class="blade-sub">${card.sub}</div>
+            </span>
+          </span>
+          <span class="blade-edge" style="background: ${card.edge};"></span>
+        </button>
+      `).join("");
+
+      cardEls.length = 0;
+      deck.querySelectorAll(".blade-card").forEach((el, idx) => {
+        cardEls.push(el);
+        el.addEventListener("click", (e) => {
+          if (dragMoved) {
+            e.preventDefault();
+            return;
+          }
+          openDetail(idx);
+        });
+      });
+    }
+
+    function openDetail(idx) {
+      const card = CARDS[idx];
+      if (!card) return;
+      activeDetailIdx = idx;
+      document.documentElement.style.overflow = "hidden";
+      window.lenis?.stop();
+      section.classList.add("detail-open");
+
+      detailPreviewCard.style.setProperty("--detail-glow", card.edge);
+      detailPreviewArt.style.background = card.bg;
+      detailPreviewArt.innerHTML = PATTERN_SVGS[card.pattern];
+      detailEyebrow.textContent = `${card.category} • ${String(idx + 1).padStart(2, "0")}`;
+      detailTitle.textContent = card.title;
+      detailSubtitle.textContent = card.sub;
+      detailDescription.textContent = card.desc;
+      detailCategory.textContent = card.category;
+      detailYear.textContent = card.year;
+      detailIndex.textContent = `#${String(idx + 1).padStart(2, "0")}`;
+      document.documentElement.style.setProperty("--accent", card.edge);
+
+      detailBackdrop.classList.add("open");
+      detailBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDetail() {
+      activeDetailIdx = null;
+      document.documentElement.style.overflow = "";
+      window.lenis?.start();
+      section.classList.remove("detail-open");
+      detailBackdrop.classList.remove("open");
+      detailBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function renderFrame() {
+      // Smooth lerp toward target scroll index
+      scrollTarget = clamp(start - works.getBoundingClientRect().top / bladeSpacing, start, end);
+      const diff = scrollTarget - scrollCurrent;
+      scrollCurrent += diff * 0.1;
+      if (Math.abs(diff) < 0.001) scrollCurrent = scrollTarget;
+
+      const isDetail = activeDetailIdx !== null;
+      const clampedIdx = Math.round(Math.max(0, Math.min(CARDS.length - 1, scrollCurrent)));
+
+      // Update caption + ambient glow when focused blade changes
+      if (clampedIdx !== lastFocused) {
+        lastFocused = clampedIdx;
+        const c = CARDS[clampedIdx];
+        focusTitle.textContent = c.title;
+        const numStr = `${String(clampedIdx + 1).padStart(2, "0")} / ${CARDS.length}`;
+        focusSub.textContent = `${numStr} • Click to open`;
+        counterLabel.textContent = numStr;
+        ambientGlow.style.background = `radial-gradient(circle at 50% 50%, ${c.edge}44, transparent 58%)`;
+      }
+
+      // Progress rail thumb
+      const pct = scrollCurrent / (CARDS.length - 1);
+      progressThumb.style.transform = `translateX(${(pct * (110 - 24)).toFixed(1)}px)`;
+
+      // Position every razor-thin blade in real 3D perspective
+      for (let i = 0; i < cardEls.length; i++) {
+        const el = cardEls[i];
+        const dist = i - scrollCurrent; // negative = left of center, positive = right of center
+        const absDist = Math.abs(dist);
+
+        const x = dist * bladeSpacing;
+        // Edge-on (1.5px) at the centre, opening toward the sides
+        const w = el.offsetWidth;
+        const face = Math.min(edgeW / w + absDist * 0.22, bladeSpacing * 0.98 / w);
+        const rotateY = (dist < 0 ? 1 : -1) * Math.acos(face) * 180 / Math.PI;
+
+        // Fade distant blades gently into pure black
+        let opacity = Math.max(0.35, 1 - absDist * 0.07);
+        if (isDetail) {
+          opacity = i === activeDetailIdx ? 0 : 0.08;
+        }
+
+        el.style.transform = `translate3d(${x.toFixed(2)}px,0,0) perspective(${depth}px) rotateY(${rotateY.toFixed(2)}deg)`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = String(Math.round(absDist * 4));
+
+        // Counter-scale so the glowing edge stays exactly edgeW on screen
+        const edge = el.querySelector(".blade-edge");
+        edge.style.transform = `translateX(-50%) scaleX(${(1 / face).toFixed(2)})`;
+        edge.style.opacity = String(Math.max(0, 1 - absDist * 1.2));
+      }
+
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function measure() {
+      start = Math.min(innerWidth / bladeSpacing / 2 - 0.5, (CARDS.length - 1) / 2);
+      end = CARDS.length - 1 - start;
+      works.style.height = `${section.offsetHeight + (end - start) * bladeSpacing}px`;
+      window.lenis?.resize();
+    }
+    function go(i) {
+      const top = scrollY + works.getBoundingClientRect().top + (clamp(i, start, end) - start) * bladeSpacing;
+      window.lenis ? window.lenis.scrollTo(top) : scrollTo({ top, behavior: "smooth" });
+    }
+
+    section.addEventListener("pointerdown", (e) => {
+      if (activeDetailIdx !== null || e.pointerType === "touch") return;
+      if (e.target.closest(".tweaks-panel, .tweaks-toggle")) return;
+      isDragging = true;
+      dragMoved = false;
+      dragStartX = dragLastX = e.clientX;
+      section.classList.add("dragging");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      if (Math.abs(e.clientX - dragStartX) > 5) dragMoved = true;
+      scrollBy(0, dragLastX - e.clientX);
+      dragLastX = e.clientX;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      section.classList.remove("dragging");
+      setTimeout(() => { dragMoved = false; }, 0);
+    });
+    addEventListener("resize", measure);
+
+    // Detail actions
+    detailCloseBtn.addEventListener("click", closeDetail);
+    detailBackdrop.addEventListener("click", (e) => {
+      if (e.target === detailBackdrop) closeDetail();
+    });
+    detailNextBtn.addEventListener("click", () => {
+      const next = (activeDetailIdx + 1) % CARDS.length;
+      openDetail(next);
+    });
+
+    // Tweaks controls
+    tweaksToggle.addEventListener("click", () => {
+      const open = tweaksPanel.classList.toggle("open");
+      tweaksToggle.classList.toggle("active", open);
+    });
+
+    angleSlider.addEventListener("input", (e) => {
+      depth = Number(e.target.value);
+      angleVal.textContent = `${depth}px`;
+    });
+
+    edgeSlider.addEventListener("input", (e) => {
+      const v = e.target.value;
+      edgeW = Number(v);
+      document.documentElement.style.setProperty("--edge-width", `${v}px`);
+      edgeVal.textContent = `${v}px`;
+    });
+
+    spacingSlider.addEventListener("input", (e) => {
+      bladeSpacing = Number(e.target.value);
+      measure();
+      spacingVal.textContent = `${bladeSpacing}px`;
+    });
+
+    copyBtn.addEventListener("click", () => {
+      const code = `const face = Math.min(${edgeW} / w + Math.abs(dist) * 0.22, ${bladeSpacing} * 0.98 / w);
+const angle = (dist < 0 ? 1 : -1) * Math.acos(face) * 180 / Math.PI;
+card.style.transform = \`translate3d(\${dist * ${bladeSpacing}}px,0,0) perspective(${depth}px) rotateY(\${angle}deg)\`;`;
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => showToast("Snippet copied!")).catch(() => fallbackCopy(code));
+      else fallbackCopy(code);
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("3D perspective snippet copied!");
+      } catch {
+        showToast("Copy manually");
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDetail();
+        tweaksPanel.classList.remove("open");
+        tweaksToggle.classList.remove("active");
+      }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const step = e.key === "ArrowRight" ? 1 : -1;
+        if (activeDetailIdx !== null) openDetail((activeDetailIdx + step + CARDS.length) % CARDS.length);
+        else go(Math.round(scrollCurrent) + step);
+      }
+    });
+
+    buildDeck();
+    measure();
+    scrollCurrent = start;
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(renderFrame);
+  </script>
+</body>
+</html>
