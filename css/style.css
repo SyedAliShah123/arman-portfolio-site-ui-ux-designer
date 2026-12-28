@@ -970,3 +970,8 @@ body{overflow-x:clip}
   .works__curtain,.works__lightning{display:none!important}
 }
 @media (min-width:1101px){.work-card__img img{width:100%!important}.works{height:300vh}}
+@media (min-width:1101px){
+ .work-card,.work-card__img,.work-card__img img{opacity:1!important;visibility:visible!important}
+ .work-card__img{display:block;width:100%!important}
+ .work-card__img img{display:block;width:100%!important;height:100%!important;object-fit:cover}
+}
