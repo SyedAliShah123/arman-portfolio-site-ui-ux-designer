@@ -611,5 +611,5 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
 
 /* Works blade iframe scroll */
 (() => { const sec=document.querySelector('.works'), f=document.querySelector('.works__blade'); if(!sec||!f) return;
- const upd=()=>{const r=sec.getBoundingClientRect(); const total=sec.offsetHeight-innerHeight; const p=Math.max(0,Math.min(1,-r.top/Math.max(total,1))); f.contentWindow&&f.contentWindow.postMessage({type:'works-progress',p},'*');};
+ const upd=()=>{const r=sec.getBoundingClientRect(); const total=sec.offsetHeight-innerHeight; const p=Math.max(0,Math.min(1,-r.top/Math.max(total,1))); f.contentWindow&&f.contentWindow.postMessage({type:'works-progress',p},'*'); f.style.position=(p>0&&p<1)?'fixed':''; f.style.top=(p>0&&p<1)?'0':''; f.style.left=(p>0&&p<1)?'0':''; f.style.zIndex='3';};
  addEventListener('scroll',upd,{passive:true}); f.addEventListener('load',upd); upd(); })();
