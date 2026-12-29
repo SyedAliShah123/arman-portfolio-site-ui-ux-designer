@@ -729,7 +729,7 @@ const PATTERN_SVGS = {
     end = CARDS.length - 1 - start;
     headH = pin.offsetTop;
     trackH = pin.offsetHeight + (end - start) * bladeSpacing;
-    sec.style.height = (headH + trackH) + 'px';
+    sec.style.setProperty('height', (headH + trackH) + 'px', 'important');
     if (window.lenis) window.lenis.resize();
   }
   function update(){
