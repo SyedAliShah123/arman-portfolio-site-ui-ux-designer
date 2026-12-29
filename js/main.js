@@ -771,6 +771,10 @@ const PATTERN_SVGS = {
   }
   function render(){ frame(); requestAnimationFrame(render); }
   addEventListener('scroll', frame, {passive:true});
+  pin.addEventListener('click', e => {
+    const card = e.target.closest ? e.target.closest('.blade-card') : null;
+    if (card) openDetail(Number(card.dataset.index));
+  });
   addEventListener('resize', measure);
   measure();
   frame();
