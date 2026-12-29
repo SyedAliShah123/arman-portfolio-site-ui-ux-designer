@@ -671,7 +671,7 @@ const PATTERN_SVGS = {
   const cardEls = [];
 
   deck.innerHTML = CARDS.map((card,i) => `
-    <button type="button" class="blade-card" data-index="${i}" style="--blade-glow:${card.edge}" aria-label="Open ${card.title}">
+    <div class="blade-card" role="button" tabindex="-1" data-index="${i}" style="--blade-glow:${card.edge}" aria-label="Open ${card.title}">
       <span class="blade-face">
         <span class="blade-art" style="background:${card.bg}">${PATTERN_SVGS[card.pattern]}</span>
         <span class="blade-shade"></span>
@@ -682,7 +682,7 @@ const PATTERN_SVGS = {
         </span>
       </span>
       <span class="blade-edge" style="background:${card.edge}"></span>
-    </button>`).join('');
+    </div>`).join('');
   deck.querySelectorAll('.blade-card').forEach((el,idx) => {
     cardEls.push(el);
     el.addEventListener('click', e => { if (dragMoved) { e.preventDefault(); dragMoved=false; return; } openDetail(idx); });
