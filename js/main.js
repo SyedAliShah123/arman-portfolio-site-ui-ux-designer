@@ -770,27 +770,6 @@ const PATTERN_SVGS = {
   }
   function render(){ frame(); requestAnimationFrame(render); }
   addEventListener('scroll', frame, {passive:true});
-  pin.addEventListener('pointerdown', e => {
-    if (e.target.closest && e.target.closest('.blade-card')) e.preventDefault();
-    if (activeDetailIdx !== null || e.pointerType === 'touch') return;
-    isDragging = true; dragMoved = false;
-    dragStartX = dragLastX = e.clientX;
-    pin.classList.add('dragging');
-  });
-  addEventListener('pointermove', e => {
-    if (!isDragging) return;
-    if (Math.abs(e.clientX - dragStartX) > 12) dragMoved = true;
-    scrollBy(0, dragLastX - e.clientX);
-    dragLastX = e.clientX;
-  });
-  addEventListener('pointerup', e => {
-    if (!isDragging) return;
-    isDragging = false;
-    pin.classList.remove('dragging');
-    const card = e.target.closest ? e.target.closest('.blade-card') : null;
-    if (!dragMoved && card) openDetail(Number(card.dataset.index));
-    setTimeout(() => { dragMoved = false; }, 0);
-  });
   addEventListener('resize', measure);
   measure();
   frame();
