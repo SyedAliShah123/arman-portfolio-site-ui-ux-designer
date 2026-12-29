@@ -654,6 +654,7 @@ const PATTERN_SVGS = {
   const counterLabel = document.getElementById('counterLabel');
   const progressThumb = document.getElementById('progressThumb');
   const detailBackdrop = document.getElementById('detailBackdrop');
+  document.body.appendChild(detailBackdrop);
   const detailPreviewCard = document.getElementById('detailPreviewCard');
   const detailPreviewArt = document.getElementById('detailPreviewArt');
   const detailEyebrow = document.getElementById('detailEyebrow');
