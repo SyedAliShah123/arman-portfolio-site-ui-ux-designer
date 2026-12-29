@@ -162,10 +162,42 @@
     <p class="works__works display" aria-hidden="true">Works</p>
   </div>
 
-  <!-- Design shows 11 repeated "01 / Cool Towel" placeholders in a curved strip;
-       kept faithful until real projects replace them. -->
-  <iframe class="works__blade" src="works-blade.html" title="Selected Works" loading="lazy"></iframe>
-  <span class="works__dot" aria-hidden="true"></span>
+  <div class="works__pin" id="worksPin">
+    <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+    <div class="focus-caption" id="focusCaption">
+      <div class="focus-caption-title" id="focusTitle">Monochrome 08</div>
+      <div class="focus-caption-sub" id="focusSub">08 / 24</div>
+    </div>
+    <div class="stage-3d"><div class="deck" id="deck"></div></div>
+    <div class="scroll-footer">
+      <span id="counterLabel">08 / 24</span>
+      <div class="progress-rail"><div class="progress-thumb" id="progressThumb"></div></div>
+      <span></span>
+    </div>
+    <div class="detail-backdrop" id="detailBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="detail-layout">
+        <div class="detail-preview-card" id="detailPreviewCard">
+          <div class="detail-preview-art" id="detailPreviewArt"></div>
+          <div class="blade-shade"></div>
+        </div>
+        <div class="detail-copy">
+          <div class="detail-eyebrow" id="detailEyebrow">Case Study</div>
+          <h3 class="detail-title" id="detailTitle">Card Title</h3>
+          <p class="detail-subtitle" id="detailSubtitle"></p>
+          <p class="detail-description" id="detailDescription"></p>
+          <div class="detail-specs">
+            <div><div class="spec-label">Category</div><div class="spec-value" id="detailCategory"></div></div>
+            <div><div class="spec-label">Year</div><div class="spec-value" id="detailYear"></div></div>
+            <div><div class="spec-label">Index</div><div class="spec-value" id="detailIndex"></div></div>
+          </div>
+          <div class="detail-actions">
+            <button class="btn-light" id="detailCloseBtn" type="button">&larr; Back to Blades</button>
+            <button class="btn-outline" id="detailNextBtn" type="button">Next Card &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ WHAT I DO ============ -->
