@@ -609,7 +609,185 @@ document.querySelectorAll('.work-card:not(.work-card--center) .work-card__img').
   update();
 })();
 
-/* Works blade iframe scroll */
-(() => { const sec=document.querySelector('.works'), f=document.querySelector('.works__blade'); if(!sec||!f) return;
- const upd=()=>{const r=sec.getBoundingClientRect(); const total=sec.offsetHeight-innerHeight; const p=Math.max(0,Math.min(1,-r.top/Math.max(total,1))); f.contentWindow&&f.contentWindow.postMessage({type:'works-progress',p},'*'); f.style.position=p>=1?'absolute':(p>0?'fixed':''); f.style.top=p>=1?'auto':(p>0?'0':''); f.style.bottom=p>=1?'0':'auto'; f.style.left=(p>0&&p<1)?'0':''; f.style.zIndex='3';};
- addEventListener('scroll',upd,{passive:true}); f.addEventListener('load',upd); upd(); })();
+
+/* Selected Works blade cards (extracted into section) */
+(() => {
+  const sec = document.querySelector('.works');
+  const pin = document.getElementById('worksPin');
+  if (!sec || !pin) return;
+const CARDS = [
+      { title: "Man About Town", sub: "Identity & Motion", category: "Branding", year: "2025", desc: "Minimalist visual system paired with razor-sharp vertical layouts and high-contrast editorial typography.", edge: "#00e5ff", bg: "linear-gradient(165deg, #06283d 0%, #00b4d8 52%, #001427 100%)", pattern: "rings" },
+      { title: "Crimson Study", sub: "Art Direction", category: "Print & Web", year: "2025", desc: "Layered crimson gradients and tactile dark-room grain built for an exhibition landing page.", edge: "#ff3366", bg: "linear-gradient(170deg, #ff0844 0%, #700222 55%, #160008 100%)", pattern: "bars" },
+      { title: "Solar Drift", sub: "Interactive Archive", category: "Web Design", year: "2026", desc: "A chronological archive that rotates razor-thin year markers into full-screen case studies on click.", edge: "#ffb703", bg: "linear-gradient(155deg, #f77f00 0%, #fcbf49 48%, #241300 100%)", pattern: "waves" },
+      { title: "Ultraviolet", sub: "Spatial Prototype", category: "3D UI", year: "2025", desc: "Exploring depth-sorted card spines using pure CSS perspective and smooth requestAnimationFrame easing.", edge: "#d500f9", bg: "linear-gradient(160deg, #7b2cbf 0%, #e0aaff 50%, #10002b 100%)", pattern: "grid" },
+      { title: "Cobalt Signal", sub: "Design System", category: "Product", year: "2026", desc: "Modular dark-mode primitives calibrated for crisp contrast across ultra-wide and mobile viewports.", edge: "#3a86ff", bg: "linear-gradient(170deg, #023e8a 0%, #3a86ff 55%, #03045e 100%)", pattern: "bars" },
+      { title: "Velvet Haze", sub: "Editorial Series", category: "Photography", year: "2024", desc: "Soft atmospheric gradients framing minimalist portrait essays in a continuous horizontal deck.", edge: "#ff758f", bg: "linear-gradient(165deg, #654ea3 0%, #eaafc8 55%, #1f142e 100%)", pattern: "rings" },
+      { title: "Emerald Grid", sub: "Architecture Portal", category: "Web App", year: "2025", desc: "Thin blueprint-inspired blades that fan open to expose floor plans, specs, and project notes.", edge: "#06d6a0", bg: "linear-gradient(168deg, #0f766e 0%, #34d399 48%, #041d19 100%)", pattern: "grid" },
+      { title: "Monochrome 08", sub: "Type Specimen", category: "Typography", year: "2026", desc: "Variable font weight studies presented inside a serene edge-on gallery with zero UI clutter.", edge: "#e5e5e5", bg: "linear-gradient(165deg, #4b5563 0%, #1f2937 52%, #030712 100%)", pattern: "bars" },
+      { title: "Amber Echo", sub: "Campaign Microsite", category: "Direction", year: "2025", desc: "Warm tungsten tones cutting cleanly through pure black canvas space with subtle glow falloff.", edge: "#fb8500", bg: "linear-gradient(160deg, #dc2f02 0%, #faa307 52%, #1d0900 100%)", pattern: "waves" },
+      { title: "Glacier Line", sub: "Visual Research", category: "Editorial", year: "2026", desc: "High-key icy cyan edges designed to draw the eye smoothly along the scrolling 3D horizon.", edge: "#48cae4", bg: "linear-gradient(170deg, #0077b6 0%, #90e0ef 50%, #02111b 100%)", pattern: "rings" },
+      { title: "The New Now", sub: "Flagship Concept", category: "Featured", year: "2026", desc: "Our centerpiece perspective card: a razor-thin cyan blade that unfolds into a full detail view on click.", edge: "#00f2fe", bg: "linear-gradient(175deg, #00f2fe 0%, #007d8a 42%, #020c12 100%)", pattern: "waves" },
+      { title: "Neon Pulse", sub: "Nightlife Guide", category: "Culture", year: "2025", desc: "Electric magenta accents balanced against pure OLED black for crisp nighttime readability.", edge: "#f72585", bg: "linear-gradient(165deg, #b5179e 0%, #f72585 52%, #17001a 100%)", pattern: "grid" },
+      { title: "Slate Horizon", sub: "Portfolio Deck", category: "Product", year: "2024", desc: "Restrained cool-blue geometry that puts typography and imagery first inside a compact scroll band.", edge: "#60a5fa", bg: "linear-gradient(165deg, #1e3a8a 0%, #60a5fa 50%, #0b1120 100%)", pattern: "bars" },
+      { title: "Copper Frame", sub: "Industrial Study", category: "3D UI", year: "2025", desc: "Metallic amber reflections modeled with soft directional gradients and zero heavy WebGL shaders.", edge: "#f4a261", bg: "linear-gradient(160deg, #9c4221 0%, #f4a261 52%, #1b0b04 100%)", pattern: "rings" },
+      { title: "Acid Mint", sub: "Launch Teaser", category: "Motion", year: "2026", desc: "High-energy lime blades spaced tightly to create rhythmic vertical moiré while scrolling fast.", edge: "#a3e635", bg: "linear-gradient(168deg, #3f6212 0%, #a3e635 48%, #0c1403 100%)", pattern: "grid" },
+      { title: "Indigo Shift", sub: "Editorial Index", category: "Web Design", year: "2025", desc: "Smooth perspective rotation transitions that keep focus tightly locked on the active vertical slice.", edge: "#818cf8", bg: "linear-gradient(165deg, #312e81 0%, #818cf8 52%, #09081c 100%)", pattern: "waves" },
+      { title: "Coral Drift", sub: "Digital Lookbook", category: "Fashion", year: "2025", desc: "Tailored for seasonal lookbooks where each item stands as a slim color-coded spine until opened.", edge: "#fb7185", bg: "linear-gradient(170deg, #be123c 0%, #fb7185 52%, #1a0308 100%)", pattern: "rings" },
+      { title: "Signal Zero", sub: "Hardware Launch", category: "Product", year: "2026", desc: "Minimalist technical specs revealed cleanly once a visitor clicks an edge-on product blade.", edge: "#22d3ee", bg: "linear-gradient(165deg, #0e7490 0%, #22d3ee 50%, #031318 100%)", pattern: "bars" },
+      { title: "Orchid Dust", sub: "Visual Essay", category: "Art", year: "2024", desc: "Subtle violet luminosity with softened top edges for calm, gallery-grade browsing.", edge: "#c084fc", bg: "linear-gradient(165deg, #581c87 0%, #c084fc 52%, #12041f 100%)", pattern: "waves" },
+      { title: "Rust & Ash", sub: "Material Library", category: "Archive", year: "2025", desc: "Rich terracotta and charcoal palettes indexed as thin horizontal-scroll sample plates.", edge: "#ea580c", bg: "linear-gradient(165deg, #9a3412 0%, #fb923c 50%, #1c0802 100%)", pattern: "grid" },
+      { title: "Ice Circuit", sub: "Frontend Lab", category: "Code", year: "2026", desc: "GPU-friendly transform3d math with zero dependencies, ready for WordPress, Webflow, or vanilla HTML.", edge: "#38bdf8", bg: "linear-gradient(165deg, #075985 0%, #38bdf8 50%, #020e17 100%)", pattern: "bars" },
+      { title: "Gold Leaf", sub: "Collector Edition", category: "Branding", year: "2026", desc: "Luminous metallic accents crafted for high-impact hero sections and featured project carousels.", edge: "#facc15", bg: "linear-gradient(165deg, #854d0e 0%, #facc15 52%, #171002 100%)", pattern: "rings" },
+      { title: "Deep Sea", sub: "Soundscape Index", category: "Interactive", year: "2025", desc: "Slow teal depth layers designed to feel calm, tactile, and responsive to gentle trackpad flicks.", edge: "#2dd4bf", bg: "linear-gradient(165deg, #115e59 0%, #2dd4bf 50%, #041615 100%)", pattern: "waves" },
+      { title: "Final Frame", sub: "Closing Showcase", category: "Featured", year: "2026", desc: "A balanced crimson-magenta bookend closing the 24-card 3D perspective deck.", edge: "#f43f5e", bg: "linear-gradient(165deg, #881337 0%, #f43f5e 52%, #170208 100%)", pattern: "grid" }
+    ];
+const PATTERN_SVGS = {
+      rings: `<svg viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice"><circle cx="120" cy="145" r="54" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/><circle cx="120" cy="145" r="88" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/><circle cx="120" cy="310" r="64" fill="rgba(255,255,255,0.06)"/></svg>`,
+      bars: `<svg viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice"><rect x="34" y="40" width="10" height="340" fill="rgba(255,255,255,0.16)"/><rect x="68" y="90" width="5" height="240" fill="rgba(255,255,255,0.3)"/><rect x="108" y="20" width="22" height="380" fill="rgba(255,255,255,0.12)"/><rect x="164" y="100" width="7" height="210" fill="rgba(255,255,255,0.25)"/><rect x="196" y="60" width="12" height="300" fill="rgba(255,255,255,0.15)"/></svg>`,
+      waves: `<svg viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice"><path d="M-20 90 Q120 10 260 90" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/><path d="M-20 175 Q120 95 260 175" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/><path d="M-20 260 Q120 180 260 260" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/></svg>`,
+      grid: `<svg viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice"><line x1="0" y1="84" x2="240" y2="84" stroke="rgba(255,255,255,0.2)"/><line x1="0" y1="168" x2="240" y2="168" stroke="rgba(255,255,255,0.2)"/><line x1="0" y1="252" x2="240" y2="252" stroke="rgba(255,255,255,0.2)"/><line x1="0" y1="336" x2="240" y2="336" stroke="rgba(255,255,255,0.2)"/><line x1="80" y1="0" x2="80" y2="420" stroke="rgba(255,255,255,0.14)"/><line x1="160" y1="0" x2="160" y2="420" stroke="rgba(255,255,255,0.14)"/></svg>`
+    };
+  const deck = document.getElementById('deck');
+  const ambientGlow = document.getElementById('ambientGlow');
+  const focusTitle = document.getElementById('focusTitle');
+  const focusSub = document.getElementById('focusSub');
+  const counterLabel = document.getElementById('counterLabel');
+  const progressThumb = document.getElementById('progressThumb');
+  const detailBackdrop = document.getElementById('detailBackdrop');
+  const detailPreviewCard = document.getElementById('detailPreviewCard');
+  const detailPreviewArt = document.getElementById('detailPreviewArt');
+  const detailEyebrow = document.getElementById('detailEyebrow');
+  const detailTitle = document.getElementById('detailTitle');
+  const detailSubtitle = document.getElementById('detailSubtitle');
+  const detailDescription = document.getElementById('detailDescription');
+  const detailCategory = document.getElementById('detailCategory');
+  const detailYear = document.getElementById('detailYear');
+  const detailIndex = document.getElementById('detailIndex');
+  const clamp = (v,a,b) => Math.min(Math.max(v,a),b);
+  const depth = 800, edgeW = 1.5;
+  let bladeSpacing = 130, start = 0, end = 0, headH = 0, trackH = 0;
+  let scrollCurrent = 0, lastFocused = -1, activeDetailIdx = null;
+  let isDragging = false, dragStartX = 0, dragLastX = 0, dragMoved = false;
+  const cardEls = [];
+
+  deck.innerHTML = CARDS.map((card,i) => `
+    <button type="button" class="blade-card" data-index="${i}" style="--blade-glow:${card.edge}" aria-label="Open ${card.title}">
+      <span class="blade-face">
+        <span class="blade-art" style="background:${card.bg}">${PATTERN_SVGS[card.pattern]}</span>
+        <span class="blade-shade"></span>
+        <span class="blade-face-content">
+          <span class="blade-num">${String(i+1).padStart(2,'0')}</span>
+          <span class="blade-title">${card.title}</span>
+          <span class="blade-sub">${card.sub}</span>
+        </span>
+      </span>
+      <span class="blade-edge" style="background:${card.edge}"></span>
+    </button>`).join('');
+  deck.querySelectorAll('.blade-card').forEach((el,idx) => {
+    cardEls.push(el);
+    el.addEventListener('click', e => { if (dragMoved) { e.preventDefault(); return; } openDetail(idx); });
+  });
+
+  function openDetail(idx){
+    const card = CARDS[idx]; if (!card) return;
+    activeDetailIdx = idx;
+    pin.classList.add('detail-open');
+    if (window.lenis) window.lenis.stop();
+    detailPreviewCard.style.setProperty('--detail-glow', card.edge);
+    detailPreviewArt.style.background = card.bg;
+    detailPreviewArt.innerHTML = PATTERN_SVGS[card.pattern];
+    detailEyebrow.textContent = card.category + ' \u2022 ' + String(idx+1).padStart(2,'0');
+    detailTitle.textContent = card.title;
+    detailSubtitle.textContent = card.sub;
+    detailDescription.textContent = card.desc;
+    detailCategory.textContent = card.category;
+    detailYear.textContent = card.year;
+    detailIndex.textContent = '#' + String(idx+1).padStart(2,'0');
+    pin.style.setProperty('--blade-accent', card.edge);
+    detailBackdrop.classList.add('open');
+    detailBackdrop.setAttribute('aria-hidden','false');
+  }
+  function closeDetail(){
+    activeDetailIdx = null;
+    pin.classList.remove('detail-open');
+    if (window.lenis) window.lenis.start();
+    detailBackdrop.classList.remove('open');
+    detailBackdrop.setAttribute('aria-hidden','true');
+  }
+  document.getElementById('detailCloseBtn').addEventListener('click', closeDetail);
+  detailBackdrop.addEventListener('click', e => { if (e.target === detailBackdrop) closeDetail(); });
+  document.getElementById('detailNextBtn').addEventListener('click', () => openDetail((activeDetailIdx+1)%CARDS.length));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDetail();
+    if (activeDetailIdx !== null && (e.key === 'ArrowRight' || e.key === 'ArrowLeft'))
+      openDetail((activeDetailIdx + (e.key==='ArrowRight'?1:-1) + CARDS.length) % CARDS.length);
+  });
+
+  function measure(){
+    bladeSpacing = innerWidth < 720 ? 72 : 130;
+    start = Math.min(innerWidth / bladeSpacing / 2 - 0.5, (CARDS.length-1)/2);
+    end = CARDS.length - 1 - start;
+    headH = pin.offsetTop;
+    trackH = pin.offsetHeight + (end - start) * bladeSpacing;
+    sec.style.height = (headH + trackH) + 'px';
+    if (window.lenis) window.lenis.resize();
+  }
+  function update(){
+    const r = sec.getBoundingClientRect();
+    const range = Math.max(trackH - innerHeight, 1);
+    const p = clamp((-r.top - headH) / range, 0, 1);
+    scrollCurrent = start + p * (end - start);
+  }
+  function render(){
+    update();
+    const clampedIdx = Math.round(clamp(scrollCurrent, 0, CARDS.length-1));
+    if (clampedIdx !== lastFocused){
+      lastFocused = clampedIdx;
+      const c = CARDS[clampedIdx];
+      focusTitle.textContent = c.title;
+      const num = String(clampedIdx+1).padStart(2,'0') + ' / ' + CARDS.length;
+      focusSub.textContent = num;
+      counterLabel.textContent = num;
+      ambientGlow.style.background = 'radial-gradient(circle at 50% 50%, ' + c.edge + '44, transparent 58%)';
+    }
+    const pct = (scrollCurrent - start) / Math.max(end - start, 1);
+    progressThumb.style.transform = 'translateX(' + (clamp(pct,0,1)*86).toFixed(1) + 'px)';
+    const isDetail = activeDetailIdx !== null;
+    for (let i=0;i<cardEls.length;i++){
+      const el = cardEls[i], dist = i - scrollCurrent, absDist = Math.abs(dist);
+      const w = el.offsetWidth || 1;
+      const face = Math.min(edgeW / w + absDist * 0.22, bladeSpacing * 0.98 / w);
+      const rotateY = (dist < 0 ? 1 : -1) * Math.acos(clamp(face,-1,1)) * 180 / Math.PI;
+      let opacity = Math.max(0.35, 1 - absDist * 0.07);
+      if (isDetail) opacity = i === activeDetailIdx ? 0 : 0.08;
+      el.style.transform = 'translate3d(' + (dist*bladeSpacing).toFixed(2) + 'px,0,0) perspective(' + depth + 'px) rotateY(' + rotateY.toFixed(2) + 'deg)';
+      el.style.opacity = opacity.toFixed(3);
+      el.style.zIndex = String(Math.round(absDist*4));
+      const edge = el.querySelector('.blade-edge');
+      edge.style.transform = 'translateX(-50%) scaleX(' + (1/Math.max(face,0.001)).toFixed(2) + ')';
+      edge.style.opacity = String(Math.max(0, 1 - absDist*1.2));
+    }
+    requestAnimationFrame(render);
+  }
+  pin.addEventListener('pointerdown', e => {
+    if (activeDetailIdx !== null || e.pointerType === 'touch') return;
+    isDragging = true; dragMoved = false;
+    dragStartX = dragLastX = e.clientX;
+    pin.classList.add('dragging');
+  });
+  addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    if (Math.abs(e.clientX - dragStartX) > 5) dragMoved = true;
+    scrollBy(0, dragLastX - e.clientX);
+    dragLastX = e.clientX;
+  });
+  addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    pin.classList.remove('dragging');
+    setTimeout(() => { dragMoved = false; }, 0);
+  });
+  addEventListener('resize', measure);
+  measure();
+  requestAnimationFrame(render);
+})();
