@@ -685,7 +685,7 @@ const PATTERN_SVGS = {
     </button>`).join('');
   deck.querySelectorAll('.blade-card').forEach((el,idx) => {
     cardEls.push(el);
-    el.addEventListener('click', e => { if (dragMoved) { e.preventDefault(); return; } openDetail(idx); });
+    el.addEventListener('click', e => { if (dragMoved) { e.preventDefault(); dragMoved=false; return; } openDetail(idx); });
   });
 
   function openDetail(idx){
@@ -738,7 +738,7 @@ const PATTERN_SVGS = {
     const p = clamp((-r.top - headH) / range, 0, 1);
     scrollCurrent = start + p * (end - start);
   }
-  function render(){
+  function frame(){
     update();
     const clampedIdx = Math.round(clamp(scrollCurrent, 0, CARDS.length-1));
     if (clampedIdx !== lastFocused){
@@ -767,8 +767,9 @@ const PATTERN_SVGS = {
       edge.style.transform = 'translateX(-50%) scaleX(' + (1/Math.max(face,0.001)).toFixed(2) + ')';
       edge.style.opacity = String(Math.max(0, 1 - absDist*1.2));
     }
-    requestAnimationFrame(render);
   }
+  function render(){ frame(); requestAnimationFrame(render); }
+  addEventListener('scroll', frame, {passive:true});
   pin.addEventListener('pointerdown', e => {
     if (activeDetailIdx !== null || e.pointerType === 'touch') return;
     isDragging = true; dragMoved = false;
@@ -789,5 +790,6 @@ const PATTERN_SVGS = {
   });
   addEventListener('resize', measure);
   measure();
+  frame();
   requestAnimationFrame(render);
 })();
