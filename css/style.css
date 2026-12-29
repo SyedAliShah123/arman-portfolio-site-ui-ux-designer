@@ -1580,3 +1580,4 @@ body{overflow-x:clip}
 .works__blade{width:100%;height:100vh;border:0;display:block;background:#000}
 .works{height:320vh!important;background:#161616}
 .works__blade{position:sticky;top:0}
+.works{height:220vh!important}
