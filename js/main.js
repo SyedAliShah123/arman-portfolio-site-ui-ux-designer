@@ -672,7 +672,7 @@ const PATTERN_SVGS = {
   const cardEls = [];
 
   deck.innerHTML = CARDS.map((card,i) => `
-    <div class="blade-card" role="button" tabindex="-1" data-index="${i}" style="--blade-glow:${card.edge}" aria-label="Open ${card.title}">
+    <div class="blade-card" role="button" tabindex="-1" data-index="${i}" style="--blade-glow:${card.edge}" aria-label="Open ${card.title}" onclick="window.__openBlade&&window.__openBlade(${i})">
       <span class="blade-face">
         <span class="blade-art" style="background:${card.bg}">${PATTERN_SVGS[card.pattern]}</span>
         <span class="blade-shade"></span>
@@ -689,6 +689,7 @@ const PATTERN_SVGS = {
     el.addEventListener('click', e => { if (dragMoved) { e.preventDefault(); dragMoved=false; return; } openDetail(idx); });
   });
 
+  window.__openBlade = openDetail;
   function openDetail(idx){
     const card = CARDS[idx]; if (!card) return;
     activeDetailIdx = idx;
