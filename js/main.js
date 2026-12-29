@@ -726,7 +726,7 @@ const PATTERN_SVGS = {
   function measure(){
     bladeSpacing = innerWidth < 720 ? 72 : 130;
     start = Math.min(innerWidth / bladeSpacing / 2 - 0.5, (CARDS.length-1)/2);
-    end = CARDS.length - 1 - start;
+    end = CARDS.length - 1;
     headH = pin.offsetTop;
     trackH = pin.offsetHeight + (end - start) * bladeSpacing;
     sec.style.setProperty('height', (headH + trackH) + 'px', 'important');
@@ -782,10 +782,12 @@ const PATTERN_SVGS = {
     scrollBy(0, dragLastX - e.clientX);
     dragLastX = e.clientX;
   });
-  addEventListener('pointerup', () => {
+  addEventListener('pointerup', e => {
     if (!isDragging) return;
     isDragging = false;
     pin.classList.remove('dragging');
+    const card = e.target.closest ? e.target.closest('.blade-card') : null;
+    if (!dragMoved && card) openDetail(Number(card.dataset.index));
     setTimeout(() => { dragMoved = false; }, 0);
   });
   addEventListener('resize', measure);
