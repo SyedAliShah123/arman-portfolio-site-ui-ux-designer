@@ -1583,3 +1583,4 @@ body{overflow-x:clip}
 .works{height:220vh!important}
 .works{height:280vh!important}
 .works{position:relative}
+.works__blade{height:calc(100vh - 2rem)}
