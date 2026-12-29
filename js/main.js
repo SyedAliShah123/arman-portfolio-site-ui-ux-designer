@@ -771,6 +771,7 @@ const PATTERN_SVGS = {
   function render(){ frame(); requestAnimationFrame(render); }
   addEventListener('scroll', frame, {passive:true});
   pin.addEventListener('pointerdown', e => {
+    if (e.target.closest && e.target.closest('.blade-card')) e.preventDefault();
     if (activeDetailIdx !== null || e.pointerType === 'touch') return;
     isDragging = true; dragMoved = false;
     dragStartX = dragLastX = e.clientX;
@@ -778,7 +779,7 @@ const PATTERN_SVGS = {
   });
   addEventListener('pointermove', e => {
     if (!isDragging) return;
-    if (Math.abs(e.clientX - dragStartX) > 5) dragMoved = true;
+    if (Math.abs(e.clientX - dragStartX) > 12) dragMoved = true;
     scrollBy(0, dragLastX - e.clientX);
     dragLastX = e.clientX;
   });
