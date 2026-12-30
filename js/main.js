@@ -232,8 +232,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
     // Existing path keeps its timing; after it completes, extra scroll
     // drives the final exit segment fully outside the right edge.
     const base = Math.max(0, Math.min(1, (vh * 0.5 - r.top) / (r.height * 1.5)));
-    const extra = Math.max(0, (-r.top) - (r.height * 1.5 - vh * 0.5));
-    const exit = Math.max(0, Math.min(1, extra / 210));
+    const exit = Math.max(0, Math.min(1, (base - 0.8) / 0.2));
     target = (base * 5 + exit) / 6;
     start();
   };
@@ -251,11 +250,11 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   const spider = document.querySelector('.quote__spider');
   if (!quote || !spider) return;
   const WAYPOINTS = [
-    { x: 2650, y: 180 },   // completely outside right edge
-    { x: 2050, y: 300 },   // reappears from right
-    { x: 1250, y: 430 },
-    { x: 560, y: 470 },
-    { x: -110, y: 400 },   // left-bottom web, clear of quote text
+    { x: 3200, y: 260 },   // completely outside right edge
+    { x: 2450, y: 320 },   // reappears from right
+    { x: 1500, y: 540 },
+    { x: 700, y: 580 },
+    { x: -140, y: 520 },   // left-bottom web, clear of quote text
   ];
   const bezier = (t) => {
     const seg = Math.min(WAYPOINTS.length - 2, Math.floor(t * (WAYPOINTS.length - 1)));
