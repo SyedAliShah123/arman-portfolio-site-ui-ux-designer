@@ -174,7 +174,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
     { x: -380, y: 1230 },
     { x: 180, y: 1420 },   // behind process cards
     { x: 640, y: 1620 },   // right-bottom shell
-    { x: 1300, y: 1780 },  // walks completely outside right edge
+    { x: 1520, y: 1720 },  // walks completely outside right edge
   ];
   let target = 0;   // scroll progress 0..1
   let current = 0;  // smoothed progress
@@ -233,7 +233,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
     // drives the final exit segment fully outside the right edge.
     const base = Math.max(0, Math.min(1, (vh * 0.5 - r.top) / (r.height * 1.5)));
     const extra = Math.max(0, (-r.top) - (r.height * 1.5 - vh * 0.5));
-    const exit = Math.max(0, Math.min(1, extra / 460));
+    const exit = Math.max(0, Math.min(1, extra / 210));
     target = (base * 5 + exit) / 6;
     start();
   };
@@ -251,11 +251,11 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   const spider = document.querySelector('.quote__spider');
   if (!quote || !spider) return;
   const WAYPOINTS = [
-    { x: 2080, y: 30 },    // completely outside right edge
-    { x: 1480, y: 110 },   // reappears from right
-    { x: 920, y: 250 },
-    { x: 430, y: 330 },
-    { x: -50, y: 270 },    // left-bottom web
+    { x: 2650, y: 180 },   // completely outside right edge
+    { x: 2050, y: 300 },   // reappears from right
+    { x: 1250, y: 430 },
+    { x: 560, y: 470 },
+    { x: -110, y: 400 },   // left-bottom web, clear of quote text
   ];
   const bezier = (t) => {
     const seg = Math.min(WAYPOINTS.length - 2, Math.floor(t * (WAYPOINTS.length - 1)));
