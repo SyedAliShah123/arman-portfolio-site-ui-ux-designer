@@ -693,6 +693,8 @@ const PATTERN_SVGS = {
   function openDetail(idx){
     const card = CARDS[idx]; if (!card) return;
     activeDetailIdx = idx;
+    detailBackdrop.classList.add('open');
+    detailBackdrop.setAttribute('aria-hidden','false');
     pin.classList.add('detail-open');
     if (window.lenis) window.lenis.stop();
     detailPreviewCard.style.setProperty('--detail-glow', card.edge);
