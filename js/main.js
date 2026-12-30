@@ -696,7 +696,7 @@ const PATTERN_SVGS = {
     detailBackdrop.classList.add('open');
     detailBackdrop.setAttribute('aria-hidden','false');
     pin.classList.add('detail-open');
-    if (window.lenis) window.lenis.stop();
+    if (window.__lenis && typeof window.__lenis.stop === 'function') window.__lenis.stop();
     detailPreviewCard.style.setProperty('--detail-glow', card.edge);
     detailPreviewArt.style.background = card.bg;
     detailPreviewArt.innerHTML = PATTERN_SVGS[card.pattern];
@@ -714,7 +714,7 @@ const PATTERN_SVGS = {
   function closeDetail(){
     activeDetailIdx = null;
     pin.classList.remove('detail-open');
-    if (window.lenis) window.lenis.start();
+    if (window.__lenis && typeof window.__lenis.start === 'function') window.__lenis.start();
     detailBackdrop.classList.remove('open');
     detailBackdrop.setAttribute('aria-hidden','true');
   }
@@ -734,7 +734,7 @@ const PATTERN_SVGS = {
     headH = pin.offsetTop;
     trackH = pin.offsetHeight + (end - start) * bladeSpacing;
     sec.style.setProperty('height', (headH + trackH) + 'px', 'important');
-    if (window.lenis) window.lenis.resize();
+    if (window.__lenis && typeof window.__lenis.resize === 'function') window.__lenis.resize();
   }
   function update(){
     const r = sec.getBoundingClientRect();
