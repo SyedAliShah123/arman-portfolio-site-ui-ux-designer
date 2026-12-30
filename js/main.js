@@ -174,6 +174,7 @@ document.querySelectorAll('[data-year]').forEach((el) => {
     { x: -380, y: 1230 },
     { x: 180, y: 1420 },   // behind process cards
     { x: 640, y: 1620 },   // right-bottom shell
+    { x: 1300, y: 1780 },  // walks completely outside right edge
   ];
   let target = 0;   // scroll progress 0..1
   let current = 0;  // smoothed progress
@@ -228,8 +229,83 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   const onScroll = () => {
     const r = about.getBoundingClientRect();
     const vh = window.innerHeight;
-    // 0 when About top reaches viewport bottom area, 1 near section end
-    target = Math.max(0, Math.min(1, (vh * 0.5 - r.top) / (r.height * 1.5)));
+    // Existing path keeps its timing; after it completes, extra scroll
+    // drives the final exit segment fully outside the right edge.
+    const base = Math.max(0, Math.min(1, (vh * 0.5 - r.top) / (r.height * 1.5)));
+    const extra = Math.max(0, (-r.top) - (r.height * 1.5 - vh * 0.5));
+    const exit = Math.max(0, Math.min(1, extra / 460));
+    target = (base * 5 + exit) / 6;
+    start();
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+
+
+// Quote spider: reappears from the right edge as the quote section
+// enters, walks across to the web at the left-bottom. Reverse scroll
+// walks it back out to the right. Reduced-motion keeps it on the web.
+(() => {
+  const quote = document.querySelector('.quote');
+  const spider = document.querySelector('.quote__spider');
+  if (!quote || !spider) return;
+  const WAYPOINTS = [
+    { x: 2080, y: 30 },    // completely outside right edge
+    { x: 1480, y: 110 },   // reappears from right
+    { x: 920, y: 250 },
+    { x: 430, y: 330 },
+    { x: -50, y: 270 },    // left-bottom web
+  ];
+  const bezier = (t) => {
+    const seg = Math.min(WAYPOINTS.length - 2, Math.floor(t * (WAYPOINTS.length - 1)));
+    const local = t * (WAYPOINTS.length - 1) - seg;
+    const smooth = local * local * (3 - 2 * local);
+    const a = WAYPOINTS[seg], b = WAYPOINTS[seg + 1];
+    return { x: a.x + (b.x - a.x) * smooth, y: a.y + (b.y - a.y) * smooth };
+  };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const scale = spider.offsetWidth / 390;
+    const end = WAYPOINTS[WAYPOINTS.length - 1];
+    spider.style.transform = `translate(${end.x * scale}px, ${end.y * scale}px) rotate(90deg)`;
+    return;
+  }
+  let target = 0, current = 0, raf = null, stepPhase = 0, faceAngle = 90;
+  const tick = () => {
+    const prev = current;
+    current += (target - current) * 0.22;
+    if (Math.abs(target - current) < 0.0004) current = target;
+    const speed = Math.abs(current - prev);
+    stepPhase += speed * 105;
+    const scale = spider.offsetWidth / 390;
+    const pos0 = bezier(current);
+    const pos = { x: pos0.x * scale, y: pos0.y * scale };
+    const ahead = bezier(Math.min(1, current + 0.01));
+    const heading = Math.atan2(ahead.y - pos0.y, ahead.x - pos0.x) * 180 / Math.PI;
+    const walking = speed > 0.00012;
+    const bob = walking ? Math.abs(Math.sin(stepPhase)) * -4 : 0;
+    const sway = walking ? Math.sin(stepPhase) * 2.5 : 0;
+    spider.querySelectorAll('.spider-leg').forEach((leg) => {
+      const phase = parseFloat(leg.dataset.phase || 0);
+      const swing = walking ? Math.sin(stepPhase + phase) * 10 : 0;
+      const lift = walking ? Math.max(0, Math.sin(stepPhase + phase + 1.2)) * 0.03 : 0;
+      leg.style.transform = `rotate(${swing}deg) scale(${1 + lift})`;
+    });
+    const dir = target >= current ? 1 : -1;
+    let want = heading - 90 + (dir < 0 ? 180 : 0);
+    want = ((want + 540) % 360) - 180;
+    let diff = ((want - faceAngle + 540) % 360) - 180;
+    faceAngle += diff * 0.12;
+    spider.style.transform =
+      `translate(${pos.x}px, ${pos.y + bob}px) rotate(${faceAngle + sway}deg)`;
+    if (current !== target || walking) raf = requestAnimationFrame(tick);
+    else raf = null;
+  };
+  const start = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const onScroll = () => {
+    const r = quote.getBoundingClientRect();
+    const vh = window.innerHeight;
+    target = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.95)));
     start();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
