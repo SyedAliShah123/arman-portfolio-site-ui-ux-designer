@@ -772,10 +772,16 @@ const PATTERN_SVGS = {
   }
   function render(){ frame(); requestAnimationFrame(render); }
   addEventListener('scroll', frame, {passive:true});
-  pin.addEventListener('pointerdown', e => {
+  document.addEventListener('pointerdown', e => {
+    if (activeDetailIdx !== null) return;
     const card = e.target.closest ? e.target.closest('.blade-card') : null;
-    if (card) openDetail(Number(card.dataset.index));
-  });
+    if (card) { openDetail(Number(card.dataset.index)); return; }
+    const r = pin.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom) return;
+    let best = null, bestDist = 1e9;
+    cardEls.forEach((el,i) => { const cr = el.getBoundingClientRect(); const d = Math.abs(e.clientX - (cr.left + cr.width/2)); if (e.clientY >= cr.top && e.clientY <= cr.bottom && d < bestDist) { bestDist = d; best = i; } });
+    if (best !== null && bestDist < 90) openDetail(best);
+  }, true);
   addEventListener('resize', measure);
   measure();
   frame();
