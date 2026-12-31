@@ -1632,8 +1632,8 @@ body{overflow-x:clip}
 @media(max-width:720px){.works__pin{--card-width:200px;--card-height:46vh}.detail-backdrop{align-items:flex-start;padding:40px 20px}.detail-layout{grid-template-columns:1fr;gap:22px}.detail-preview-card{max-width:190px;margin:0 auto;width:100%}}
 
 /* Quote spider web left-bottom + spider reappears from right */
-.quote__web{position:absolute;left:-21rem;bottom:-23rem;width:58rem;opacity:.5;pointer-events:none;transform:scaleX(-1);z-index:0}
-.quote__spider{position:absolute;left:0;top:0;width:16rem;opacity:.92;aspect-ratio:780/1170;z-index:0;will-change:transform;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));pointer-events:none}
+.quote__web{position:absolute;left:-24rem;bottom:-26rem;width:64rem;opacity:.55;pointer-events:none;transform:scaleX(-1);z-index:0}
+.quote__spider{position:absolute;left:0;top:0;width:24.4rem;aspect-ratio:780/1170;z-index:0;will-change:transform;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));pointer-events:none}
 .quote__spider img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .quote__spider .spider-leg{will-change:transform;filter:brightness(1.12)}
 .quote blockquote,.quote__sparkle{position:relative;z-index:5}
