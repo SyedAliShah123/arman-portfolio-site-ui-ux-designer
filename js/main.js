@@ -250,11 +250,11 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   const spider = document.querySelector('.quote__spider');
   if (!quote || !spider) return;
   const WAYPOINTS = [
-    { x: 3200, y: 260 },   // completely outside right edge
-    { x: 2450, y: 320 },   // reappears from right
-    { x: 1500, y: 540 },
-    { x: 700, y: 580 },
-    { x: -140, y: 520 },   // left-bottom web, clear of quote text
+    { x: 2080, y: 105 },   // completely outside right edge, mid height
+    { x: 1480, y: 125 },   // reappears from right
+    { x: 920, y: 145 },    // middle of section, visible both scroll ways
+    { x: 430, y: 135 },
+    { x: -55, y: 115 },    // left web
   ];
   const bezier = (t) => {
     const seg = Math.min(WAYPOINTS.length - 2, Math.floor(t * (WAYPOINTS.length - 1)));
